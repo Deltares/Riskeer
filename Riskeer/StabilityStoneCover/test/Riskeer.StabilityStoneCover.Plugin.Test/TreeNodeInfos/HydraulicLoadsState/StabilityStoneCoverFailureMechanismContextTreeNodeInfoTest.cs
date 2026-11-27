@@ -293,12 +293,12 @@ namespace Riskeer.StabilityStoneCover.Plugin.Test.TreeNodeInfos.HydraulicLoadsSt
                 calculatorFactory.Received(12).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
             }
 
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
+
             foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
             {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                    HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData,
-                                                                               hydraulicBoundaryLocation),
-                    actualSettings);
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
             }
         }
 

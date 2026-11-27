@@ -281,11 +281,12 @@ namespace Riskeer.DuneErosion.Plugin.Test.TreeNodeInfos.HydraulicLoadsState
 
             calculatorFactory.Received(2).CreateDunesBoundaryConditionsCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null));
 
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                assessmentSection.HydraulicBoundaryData, duneLocation.HydraulicBoundaryLocation);
+
             foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
             {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                    HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
-                        assessmentSection.HydraulicBoundaryData, duneLocation.HydraulicBoundaryLocation), actualSettings);
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
             }
         }
     }

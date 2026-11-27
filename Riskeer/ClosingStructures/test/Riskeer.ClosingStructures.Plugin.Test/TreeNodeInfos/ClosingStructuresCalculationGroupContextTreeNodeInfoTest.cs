@@ -741,7 +741,9 @@ namespace Riskeer.ClosingStructures.Plugin.Test.TreeNodeInfos
 
                 Assert.IsTrue(calculationWithOutput.HasOutput);
                 Assert.IsTrue(calculationWithIllustrationPoints.Output.HasGeneralResult);
-            }calculationObserver.DidNotReceive().UpdateObserver();
+            }
+
+            calculationObserver.DidNotReceive().UpdateObserver();
         }
 
         [Test]

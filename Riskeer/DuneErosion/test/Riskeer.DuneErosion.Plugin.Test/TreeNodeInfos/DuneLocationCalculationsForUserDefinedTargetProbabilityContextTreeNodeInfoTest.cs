@@ -507,12 +507,12 @@ namespace Riskeer.DuneErosion.Plugin.Test.TreeNodeInfos
                                 dunesBoundaryConditionsCalculationInput.Beta);
             }
 
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                hydraulicBoundaryData, hydraulicBoundaryLocation);
+
             foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
             {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                    HydraulicBoundaryCalculationSettingsFactory.CreateSettings(hydraulicBoundaryData,
-                                                                               hydraulicBoundaryLocation),
-                    actualSettings);
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
             }
         }
 
