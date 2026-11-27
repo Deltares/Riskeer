@@ -37,7 +37,7 @@ namespace Application.Riskeer.Integration.Test.AssemblyResolver
             Assembly result = global::AssemblyResolver.ResolveAssembly(assemblyName);
 
             // Assert
-            Assert.That(result, Is.Null);
+            Assert.IsNull(result);
         }
 
         [Test]
@@ -51,8 +51,8 @@ namespace Application.Riskeer.Integration.Test.AssemblyResolver
             Assembly result = global::AssemblyResolver.ResolveAssembly(assemblyName);
 
             // Assert
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.GetName().FullName, Is.EqualTo(assemblyFullName));
+            Assert.IsNotNull(result);
+            Assert.AreEqual(assemblyFullName, result.GetName().FullName);
         }
 
         [Test]
@@ -65,7 +65,7 @@ namespace Application.Riskeer.Integration.Test.AssemblyResolver
             Assembly result = global::AssemblyResolver.ResolveAssembly(assemblyName);
 
             // Assert
-            Assert.That(result, Is.Null);
+            Assert.IsNull(result);
         }
 
         [Test]
@@ -78,7 +78,7 @@ namespace Application.Riskeer.Integration.Test.AssemblyResolver
             Assembly result = global::AssemblyResolver.ResolveAssembly(assemblyName);
 
             // Assert
-            Assert.That(result, Is.Null);
+            Assert.IsNull(result);
         }
     }
 }

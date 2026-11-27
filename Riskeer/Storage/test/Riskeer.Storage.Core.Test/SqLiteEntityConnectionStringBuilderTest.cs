@@ -52,7 +52,7 @@ namespace Riskeer.Storage.Core.Test
                 pathToSqLiteFile);
 
             // Assert
-            Assert.That(!string.IsNullOrEmpty(connectionString));
+            Assert.IsTrue(!string.IsNullOrEmpty(connectionString));
             StringAssert.Contains(string.Format("metadata=res://*/{0}.csdl|res://*/{0}.ssdl|res://*/{0}.msl;",
                                                 "DbContext.RiskeerEntities"), connectionString);
             StringAssert.Contains("provider=System.Data.SQLite.EF6", connectionString);
@@ -75,7 +75,7 @@ namespace Riskeer.Storage.Core.Test
                 uncPathToSqlFile);
 
             // Assert
-            Assert.That(!string.IsNullOrEmpty(connectionString));
+            Assert.IsTrue(!string.IsNullOrEmpty(connectionString));
             StringAssert.Contains(string.Format("metadata=res://*/{0}.csdl|res://*/{0}.ssdl|res://*/{0}.msl;",
                                                 "DbContext.RiskeerEntities"), connectionString);
             StringAssert.Contains("provider=System.Data.SQLite.EF6", connectionString);

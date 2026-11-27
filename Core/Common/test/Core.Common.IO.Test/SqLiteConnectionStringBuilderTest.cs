@@ -52,7 +52,7 @@ namespace Core.Common.IO.Test
             string connectionString = SqLiteConnectionStringBuilder.BuildSqLiteConnectionString(pathToSqLiteFile, readOnly);
 
             // Assert
-            Assert.That(!string.IsNullOrEmpty(connectionString));
+            Assert.IsTrue(!string.IsNullOrEmpty(connectionString));
             StringAssert.Contains(pathToSqLiteFile, connectionString);
             StringAssert.DoesNotContain("metadata=", connectionString);
             StringAssert.DoesNotContain("System.Data.SQLite.EF6", connectionString);
@@ -76,7 +76,7 @@ namespace Core.Common.IO.Test
             string connectionString = SqLiteConnectionStringBuilder.BuildSqLiteConnectionString(uncPathToSqlFile, readOnly);
 
             // Assert
-            Assert.That(!string.IsNullOrEmpty(connectionString));
+            Assert.IsTrue(!string.IsNullOrEmpty(connectionString));
             StringAssert.DoesNotContain("metadata=", connectionString);
             StringAssert.DoesNotContain("System.Data.SQLite.EF6", connectionString);
             StringAssert.Contains("failifmissing=True", connectionString);

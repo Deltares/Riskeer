@@ -640,86 +640,86 @@ namespace Riskeer.StabilityPointStructures.IO.Test.Configurations
             // Assert
             var configuration = (StabilityPointStructuresCalculationConfiguration) readConfigurationItems.Single();
 
-            Assert.That(double.IsPositiveInfinity(configuration.AllowedLevelIncreaseStorage.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.AllowedLevelIncreaseStorage.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.AllowedLevelIncreaseStorage.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.AllowedLevelIncreaseStorage.StandardDeviation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.AreaFlowApertures.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.AreaFlowApertures.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.AreaFlowApertures.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.AreaFlowApertures.StandardDeviation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.BankWidth.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.BankWidth.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.BankWidth.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.BankWidth.StandardDeviation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.CriticalOvertoppingDischarge.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.CriticalOvertoppingDischarge.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.CriticalOvertoppingDischarge.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.CriticalOvertoppingDischarge.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.ConstructiveStrengthLinearLoadModel.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.ConstructiveStrengthLinearLoadModel.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.ConstructiveStrengthLinearLoadModel.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.ConstructiveStrengthLinearLoadModel.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.ConstructiveStrengthQuadraticLoadModel.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.ConstructiveStrengthQuadraticLoadModel.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.ConstructiveStrengthQuadraticLoadModel.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.ConstructiveStrengthQuadraticLoadModel.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.DrainCoefficient.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.DrainCoefficient.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.DrainCoefficient.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.DrainCoefficient.StandardDeviation.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.EvaluationLevel.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.EvaluationLevel.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.FactorStormDurationOpenStructure.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.FactorStormDurationOpenStructure.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.FailureCollisionEnergy.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.FailureCollisionEnergy.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.FailureCollisionEnergy.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.FailureCollisionEnergy.VariationCoefficient.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.FailureProbabilityRepairClosure.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.FailureProbabilityRepairClosure.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.FlowVelocityStructureClosable.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.FlowVelocityStructureClosable.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.FlowVelocityStructureClosable.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.FlowVelocityStructureClosable.VariationCoefficient.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.FailureProbabilityStructureWithErosion.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.FailureProbabilityStructureWithErosion.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.FlowWidthAtBottomProtection.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.FlowWidthAtBottomProtection.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.FlowWidthAtBottomProtection.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.FlowWidthAtBottomProtection.StandardDeviation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.InsideWaterLevel.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.InsideWaterLevel.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.InsideWaterLevel.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.InsideWaterLevel.StandardDeviation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.InsideWaterLevelFailureConstruction.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.InsideWaterLevelFailureConstruction.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.InsideWaterLevelFailureConstruction.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.InsideWaterLevelFailureConstruction.StandardDeviation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.LevelCrestStructure.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.LevelCrestStructure.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.LevelCrestStructure.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.LevelCrestStructure.StandardDeviation.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.ProbabilityCollisionSecondaryStructure.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.ProbabilityCollisionSecondaryStructure.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.ShipVelocity.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.ShipVelocity.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.ShipVelocity.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.ShipVelocity.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.ShipMass.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.ShipMass.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.ShipMass.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.ShipMass.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.StabilityLinearLoadModel.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.StabilityLinearLoadModel.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.StabilityLinearLoadModel.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.StabilityLinearLoadModel.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.StabilityQuadraticLoadModel.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.StabilityQuadraticLoadModel.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.StabilityQuadraticLoadModel.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.StabilityQuadraticLoadModel.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.StorageStructureArea.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.StorageStructureArea.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.StorageStructureArea.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.StorageStructureArea.VariationCoefficient.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.StormDuration.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.StormDuration.VariationCoefficient.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.StormDuration.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.StormDuration.VariationCoefficient.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.VolumicWeightWater.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.VolumicWeightWater.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.StructureNormalOrientation.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.StructureNormalOrientation.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.ThresholdHeightOpenWeir.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.ThresholdHeightOpenWeir.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.ThresholdHeightOpenWeir.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.ThresholdHeightOpenWeir.StandardDeviation.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.VerticalDistance.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.VerticalDistance.Value));
 
-            Assert.That(double.IsPositiveInfinity(configuration.WidthFlowApertures.Mean.Value));
-            Assert.That(double.IsNegativeInfinity(configuration.WidthFlowApertures.StandardDeviation.Value));
+            Assert.IsTrue(double.IsPositiveInfinity(configuration.WidthFlowApertures.Mean.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.WidthFlowApertures.StandardDeviation.Value));
 
-            Assert.That(double.IsNegativeInfinity(configuration.WaveReduction.BreakWaterHeight.Value));
+            Assert.IsTrue(double.IsNegativeInfinity(configuration.WaveReduction.BreakWaterHeight.Value));
         }
 
         [Test]
