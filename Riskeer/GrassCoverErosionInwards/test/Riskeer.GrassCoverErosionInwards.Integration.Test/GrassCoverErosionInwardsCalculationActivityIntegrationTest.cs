@@ -473,13 +473,12 @@ namespace Riskeer.GrassCoverErosionInwards.Integration.Test
             var dikeHeightCalculator = new TestHydraulicLoadsCalculator();
 
             HydraulicBoundaryLocation hydraulicBoundaryLocation = assessmentSection.HydraulicBoundaryData.GetLocations().First(hbl => hbl.Id == 1300001);
-            var actualSettingsList = new List<HydraRingCalculationSettings>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateOvertoppingCalculator(Arg.Any<HydraRingCalculationSettings>()))
-                             .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.When(cf => cf.CreateDikeHeightCalculator(Arg.Any<HydraRingCalculationSettings>()))
-                             .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
+                             .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
+                                     HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation),
+                                     callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateDikeHeightCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(dikeHeightCalculator);
 
@@ -544,13 +543,7 @@ namespace Riskeer.GrassCoverErosionInwards.Integration.Test
                 HydraRingDataEqualityHelper.AreEqual(expectedInput, actualInput);
             }
 
-            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
-                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
-
-            foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
-            {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
-            }
+            calculatorFactory.Received(1).CreateDikeHeightCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 
         [Test]
@@ -879,13 +872,12 @@ namespace Riskeer.GrassCoverErosionInwards.Integration.Test
             var overtoppingRateCalculator = new TestHydraulicLoadsCalculator();
 
             HydraulicBoundaryLocation hydraulicBoundaryLocation = assessmentSection.HydraulicBoundaryData.GetLocations().First(hbl => hbl.Id == 1300001);
-            var actualSettingsList = new List<HydraRingCalculationSettings>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateOvertoppingCalculator(Arg.Any<HydraRingCalculationSettings>()))
-                             .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.When(cf => cf.CreateOvertoppingRateCalculator(Arg.Any<HydraRingCalculationSettings>()))
-                             .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
+                             .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
+                                     HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation),
+                                     callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateOvertoppingRateCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(overtoppingRateCalculator);
 
@@ -949,13 +941,7 @@ namespace Riskeer.GrassCoverErosionInwards.Integration.Test
                 HydraRingDataEqualityHelper.AreEqual(expectedInput, actualInput);
             }
 
-            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
-                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
-
-            foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
-            {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
-            }
+            calculatorFactory.Received(1).CreateOvertoppingRateCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 
         [Test]
