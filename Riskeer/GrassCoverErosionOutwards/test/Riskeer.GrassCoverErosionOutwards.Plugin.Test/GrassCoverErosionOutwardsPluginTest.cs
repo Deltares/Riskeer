@@ -198,7 +198,7 @@ namespace Riskeer.GrassCoverErosionOutwards.Plugin.Test
 
                 // Assert
                 Assert.AreEqual(1, importInfos.Length);
-                Assert.IsTrue(importInfos.Any(i => i.DataType == typeof(GrassCoverErosionOutwardsCalculationGroupContext)));
+                Assert.AreEqual(typeof(GrassCoverErosionOutwardsCalculationGroupContext), importInfos[0].DataType);
             }
         }
     }

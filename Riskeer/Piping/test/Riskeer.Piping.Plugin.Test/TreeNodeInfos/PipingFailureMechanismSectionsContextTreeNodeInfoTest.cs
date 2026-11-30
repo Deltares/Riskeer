@@ -181,9 +181,9 @@ namespace Riskeer.Piping.Plugin.Test.TreeNodeInfos
                 menuBuilder.AddPropertiesItem();
                 menuBuilder.Build();
             });
+
             Assert.AreEqual(1, importInfos.Length);
-            Assert.IsTrue(importInfos.Any(i =>
-                                              i.DataType == typeof(PipingFailureMechanismSectionsContext)));
+            Assert.AreEqual(typeof(PipingFailureMechanismSectionsContext), importInfos[0].DataType);
         }
 
         [Test]

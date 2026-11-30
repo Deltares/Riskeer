@@ -199,7 +199,7 @@ namespace Riskeer.WaveImpactAsphaltCover.Plugin.Test
 
                 // Assert
                 Assert.AreEqual(1, importInfos.Length);
-                Assert.IsTrue(importInfos.Any(i => i.DataType == typeof(WaveImpactAsphaltCoverCalculationGroupContext)));
+                Assert.AreEqual(typeof(WaveImpactAsphaltCoverCalculationGroupContext), importInfos[0].DataType);
             }
         }
 
@@ -214,7 +214,7 @@ namespace Riskeer.WaveImpactAsphaltCover.Plugin.Test
 
                 // Assert
                 Assert.AreEqual(1, updateInfos.Length);
-                Assert.AreEqual(1, updateInfos.Count(ei => ei.DataType == typeof(WaveImpactAsphaltCoverFailureMechanismSectionsContext)));
+                Assert.AreEqual(typeof(WaveImpactAsphaltCoverFailureMechanismSectionsContext), updateInfos[0].DataType);
             }
         }
     }

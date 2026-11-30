@@ -183,7 +183,7 @@ namespace Riskeer.StabilityStoneCover.Plugin.Test
 
                 // Assert
                 Assert.AreEqual(1, importInfos.Length);
-                Assert.IsTrue(importInfos.Any(i => i.DataType == typeof(StabilityStoneCoverCalculationGroupContext)));
+                Assert.AreEqual(typeof(StabilityStoneCoverCalculationGroupContext), importInfos[0].DataType);
             }
         }
 
@@ -198,7 +198,7 @@ namespace Riskeer.StabilityStoneCover.Plugin.Test
 
                 // Assert
                 Assert.AreEqual(1, updateInfos.Length);
-                Assert.AreEqual(1, updateInfos.Count(ei => ei.DataType == typeof(StabilityStoneCoverFailureMechanismSectionsContext)));
+                Assert.AreEqual(typeof(StabilityStoneCoverFailureMechanismSectionsContext), updateInfos[0].DataType);
             }
         }
     }

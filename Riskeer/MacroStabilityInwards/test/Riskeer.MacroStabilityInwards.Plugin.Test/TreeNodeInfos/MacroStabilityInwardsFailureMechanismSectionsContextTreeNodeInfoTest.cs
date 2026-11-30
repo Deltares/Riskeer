@@ -185,8 +185,9 @@ namespace Riskeer.MacroStabilityInwards.Plugin.Test.TreeNodeInfos
                 menuBuilder.AddPropertiesItem();
                 menuBuilder.Build();
             });
+
             Assert.AreEqual(1, importInfos.Length);
-            Assert.IsTrue(importInfos.Any(i => i.DataType == typeof(MacroStabilityInwardsFailureMechanismSectionsContext)));
+            Assert.AreEqual(typeof(MacroStabilityInwardsFailureMechanismSectionsContext), importInfos[0].DataType);
         }
 
         [Test]

@@ -38,7 +38,7 @@ namespace Core.Gui.Test.Plugin.Map
 
             // Assert
             Assert.AreEqual(1, importInfos.Length);
-            Assert.IsTrue(importInfos.Any(i => i.DataType == typeof(MapDataCollectionContext)));
+            Assert.AreEqual(typeof(MapDataCollectionContext), importInfos[0].DataType);
         }
     }
 }

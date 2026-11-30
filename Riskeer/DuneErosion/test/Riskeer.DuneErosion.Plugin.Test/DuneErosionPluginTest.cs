@@ -211,7 +211,7 @@ namespace Riskeer.DuneErosion.Plugin.Test
 
                 // Assert
                 Assert.AreEqual(1, updateInfos.Length);
-                Assert.IsTrue(updateInfos.Any(ei => ei.DataType == typeof(DuneErosionFailureMechanismSectionsContext)));
+                Assert.AreEqual(typeof(DuneErosionFailureMechanismSectionsContext), updateInfos[0].DataType);
             }
         }
 
