@@ -875,8 +875,7 @@ namespace Riskeer.ClosingStructures.Plugin.Test.TreeNodeInfos
 
                 Assert.IsNotNull(calculation.Output);
                 observer.Received(1).UpdateObserver();
-                calculatorFactory.Received(1).CreateStructuresCalculator<StructuresClosureCalculationInput>(
-                    Arg.Any<HydraRingCalculationSettings>());
+                calculatorFactory.Received(1).CreateStructuresCalculator<StructuresClosureCalculationInput>(Arg.Any<HydraRingCalculationSettings>());
             }
         }
 

@@ -833,8 +833,7 @@ namespace Riskeer.StabilityPointStructures.Plugin.Test.TreeNodeInfos
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                                                 HydraulicBoundaryCalculationSettingsFactory.CreateSettings(hydraulicBoundaryData,
-                                                                                                            hydraulicBoundaryLocation),
+                                                 HydraulicBoundaryCalculationSettingsFactory.CreateSettings(hydraulicBoundaryData, hydraulicBoundaryLocation),
                                                  (HydraRingCalculationSettings) callInfo[0]));
             calculatorFactory.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(new TestStructuresCalculator<StructuresStabilityPointCalculationInput>());
@@ -870,8 +869,7 @@ namespace Riskeer.StabilityPointStructures.Plugin.Test.TreeNodeInfos
             }
 
             observer.Received(1).UpdateObserver();
-            calculatorFactory.Received(1).CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(
-                Arg.Any<HydraRingCalculationSettings>());
+            calculatorFactory.Received(1).CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>());
         }
 
         [Test]

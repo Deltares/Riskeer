@@ -410,8 +410,7 @@ namespace Riskeer.HeightStructures.Plugin.Test.TreeNodeInfos.CalculationsState
                 });
             }
 
-            calculatorFactory.Received(nrOfCalculators).CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(
-                Arg.Any<HydraRingCalculationSettings>());
+            calculatorFactory.Received(nrOfCalculators).CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(Arg.Any<HydraRingCalculationSettings>());
 
             HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
                 assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);

@@ -486,7 +486,6 @@ namespace Riskeer.DuneErosion.Plugin.Test.TreeNodeInfos
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
                                      HydraulicBoundaryCalculationSettingsFactory.CreateSettings(hydraulicBoundaryData, hydraulicBoundaryLocation),
                                      callInfo.Arg<HydraRingCalculationSettings>()));
-
             calculatorFactory.CreateDunesBoundaryConditionsCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(dunesBoundaryConditionsCalculator);
 

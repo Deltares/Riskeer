@@ -786,8 +786,7 @@ namespace Riskeer.ClosingStructures.Service.Test
             }
 
             // Assert
-            calculatorFactory.Received(1).CreateStructuresCalculator<StructuresClosureCalculationInput>(
-                Arg.Any<HydraRingCalculationSettings>());
+            calculatorFactory.Received(1).CreateStructuresCalculator<StructuresClosureCalculationInput>(Arg.Any<HydraRingCalculationSettings>());
         }
 
         [Test]

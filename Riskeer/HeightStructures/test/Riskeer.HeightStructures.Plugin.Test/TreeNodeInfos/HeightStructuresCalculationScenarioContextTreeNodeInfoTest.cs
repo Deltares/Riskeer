@@ -889,9 +889,7 @@ namespace Riskeer.HeightStructures.Plugin.Test.TreeNodeInfos
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                                                 HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
-                                                     assessmentSection.HydraulicBoundaryData,
-                                                     hydraulicBoundaryLocation),
+                                                 HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation),
                                                  (HydraRingCalculationSettings) callInfo[0]));
             calculatorFactory.CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(new TestStructuresCalculator<StructuresOvertoppingCalculationInput>());
@@ -927,8 +925,7 @@ namespace Riskeer.HeightStructures.Plugin.Test.TreeNodeInfos
             }
 
             observer.Received(1).UpdateObserver();
-            calculatorFactory.Received(1).CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(
-                Arg.Any<HydraRingCalculationSettings>());
+            calculatorFactory.Received(1).CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(Arg.Any<HydraRingCalculationSettings>());
         }
 
         [Test]
