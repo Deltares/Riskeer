@@ -243,31 +243,10 @@ namespace Core.Gui.Test.Forms.Main
         }
 
         [Test]
-        public void SubscribeToAndUnsubscribeFromGui_GuiSet_AttachAndDetachEvents()
+        public void SubscribeToGui_GuiSet_AttachEvents()
         {
             // Setup
             var viewHost = Substitute.For<IViewHost>();
-            EventHandler<ViewChangeEventArgs> opened = null;
-            EventHandler<ViewChangeEventArgs> front = null;
-            EventHandler<ViewChangeEventArgs> closed = null;
-            EventHandler<EventArgs> changed = null;
-
-            viewHost.When(vh => vh.ViewOpened += Arg.Any<EventHandler<ViewChangeEventArgs>>())
-                    .Do(callInfo => opened = callInfo.Arg<EventHandler<ViewChangeEventArgs>>());
-            viewHost.When(vh => vh.ViewBroughtToFront += Arg.Any<EventHandler<ViewChangeEventArgs>>())
-                    .Do(callInfo => front = callInfo.Arg<EventHandler<ViewChangeEventArgs>>());
-            viewHost.When(vh => vh.ViewClosed += Arg.Any<EventHandler<ViewChangeEventArgs>>())
-                    .Do(callInfo => closed = callInfo.Arg<EventHandler<ViewChangeEventArgs>>());
-            viewHost.When(vh => vh.ActiveDocumentViewChanged += Arg.Any<EventHandler<EventArgs>>())
-                    .Do(callInfo => changed = callInfo.Arg<EventHandler<EventArgs>>());
-            viewHost.When(vh => vh.ViewOpened -= Arg.Any<EventHandler<ViewChangeEventArgs>>())
-                    .Do(callInfo => opened = null);
-            viewHost.When(vh => vh.ViewBroughtToFront -= Arg.Any<EventHandler<ViewChangeEventArgs>>())
-                    .Do(callInfo => front = null);
-            viewHost.When(vh => vh.ViewClosed -= Arg.Any<EventHandler<ViewChangeEventArgs>>())
-                    .Do(callInfo => closed = null);
-            viewHost.When(vh => vh.ActiveDocumentViewChanged -= Arg.Any<EventHandler<EventArgs>>())
-                    .Do(callInfo => changed = null);
 
             var gui = Substitute.For<IGui>();
             gui.ViewHost.Returns(viewHost);
@@ -276,23 +255,47 @@ namespace Core.Gui.Test.Forms.Main
             using (var mainWindow = new MainWindow())
             {
                 mainWindow.SetGui(gui);
+
+                // Call
                 mainWindow.SubscribeToGui();
 
-                // Precondition
-                Assert.IsNotNull(opened);
-                Assert.IsNotNull(front);
-                Assert.IsNotNull(closed);
-                Assert.IsNotNull(changed);
+                // Assert
+                Received.InOrder(() =>
+                {
+                    viewHost.ViewOpened += Arg.Any<EventHandler<ViewChangeEventArgs>>();
+                    viewHost.ViewBroughtToFront += Arg.Any<EventHandler<ViewChangeEventArgs>>();
+                    viewHost.ViewClosed += Arg.Any<EventHandler<ViewChangeEventArgs>>();
+                    viewHost.ActiveDocumentViewChanged += Arg.Any<EventHandler<EventArgs>>();
+                });
+            }
+        }
+
+        [Test]
+        public void UnsubscribeFromGui_GuiSet_DetachEvents()
+        {
+            // Setup
+            var viewHost = Substitute.For<IViewHost>();
+
+            var gui = Substitute.For<IGui>();
+            gui.ViewHost.Returns(viewHost);
+            gui.FixedSettings.Returns(new GuiCoreSettings());
+
+            using (var mainWindow = new MainWindow())
+            {
+                mainWindow.SetGui(gui);
 
                 // Call
                 mainWindow.UnsubscribeFromGui();
-            }
 
-            // Assert
-            Assert.IsNull(opened);
-            Assert.IsNull(front);
-            Assert.IsNull(closed);
-            Assert.IsNull(changed);
+                // Assert
+                Received.InOrder(() =>
+                {
+                    viewHost.ViewOpened -= Arg.Any<EventHandler<ViewChangeEventArgs>>();
+                    viewHost.ViewBroughtToFront -= Arg.Any<EventHandler<ViewChangeEventArgs>>();
+                    viewHost.ViewClosed -= Arg.Any<EventHandler<ViewChangeEventArgs>>();
+                    viewHost.ActiveDocumentViewChanged -= Arg.Any<EventHandler<EventArgs>>();
+                });
+            }
         }
 
         [Test]
