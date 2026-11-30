@@ -675,8 +675,8 @@ namespace Riskeer.Common.Service.Test.Structures
                 messageProvider.GetCalculationFailedWithErrorReportMessage(calculation.Name,
                                                                            endInFailure && string.IsNullOrEmpty(lastErrorFileContent)
                                                                                ? calculator.HydraRingCalculationException.Message
-                                                                               : lastErrorFileContent
-                ).Returns(calculationFailedMessage);
+                                                                               : lastErrorFileContent)
+                               .Returns(calculationFailedMessage);
             }
 
             messageProvider.GetCalculationPerformedMessage(calculator.OutputDirectory).Returns(calculationPerformedMessage);

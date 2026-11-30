@@ -536,8 +536,8 @@ namespace Riskeer.Common.Service.Test
                 calculationMessageProvider.GetCalculationFailedWithErrorReportMessage(locationName,
                                                                                       endInFailure && string.IsNullOrEmpty(lastErrorFileContent)
                                                                                           ? calculator.HydraRingCalculationException.Message
-                                                                                          : lastErrorFileContent
-                ).Returns(calculationFailedMessage);
+                                                                                          : lastErrorFileContent)
+                                          .Returns(calculationFailedMessage);
             }
 
             var hydraulicBoundaryLocationCalculation = new HydraulicBoundaryLocationCalculation(new TestHydraulicBoundaryLocation(locationName));

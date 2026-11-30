@@ -81,8 +81,8 @@ namespace Riskeer.MacroStabilityInwards.IO.Test.SoilProfiles
                        .Where(type => type != FailureMechanismType.Stability)
                        .Select(type => new TestCaseData(
                                        new StochasticSoilModel(type.ToString(), type))
-                                   .SetName($"Constructor_InvalidType_ReturnsFalse({type.ToString()})")
-                       ).ToArray();
+                                   .SetName($"Constructor_InvalidType_ReturnsFalse({type.ToString()})"))
+                       .ToArray();
         }
     }
 }
