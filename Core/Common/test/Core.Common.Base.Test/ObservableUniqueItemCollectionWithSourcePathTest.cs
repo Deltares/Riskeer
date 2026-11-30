@@ -334,7 +334,7 @@ namespace Core.Common.Base.Test
             // Call
             Action call = () =>
             {
-                object item = collection[invalidIndex];
+                object _ = collection[invalidIndex];
             };
 
             // Assert

@@ -91,7 +91,7 @@ namespace Core.Common.TestUtil
                     FormBorderStyle = FormBorderStyle.None
                 };
                 synchronizationForm.Load += (sender, args) => synchronizationForm.Size = new Size(0, 0);
-                IntPtr handle = synchronizationForm.Handle; //force get handle
+                IntPtr _ = synchronizationForm.Handle; //force get handle
                 synchronizationForm.Show();
             }
         }

@@ -96,7 +96,7 @@ namespace Core.Common.Util.Test.Drawing
             // Call
             Action call = () =>
             {
-                Color c = colorAccess[x, y];
+                Color _ = colorAccess[x, y];
             };
 
             // Assert

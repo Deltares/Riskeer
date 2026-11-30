@@ -1505,7 +1505,7 @@ namespace Core.Common.Controls.Test.DataGrid
                 control.CellFormatting += (sender, args) => handlerExecuted = true;
 
                 // Call
-                object formattedValue = dataGridViewCell.FormattedValue; // Need to do this to fire the CellFormatting event.
+                object _ = dataGridViewCell.FormattedValue; // Need to do this to fire the CellFormatting event.
 
                 // Assert
                 Assert.IsTrue(handlerExecuted);
@@ -1537,14 +1537,14 @@ namespace Core.Common.Controls.Test.DataGrid
 
                 // Precondition
                 Assert.AreEqual(0, counter);
-                object formattedValue = dataGridViewCell.FormattedValue; // Need to do this to fire the CellFormatting event.
+                object _ = dataGridViewCell.FormattedValue; // Need to do this to fire the CellFormatting event.
                 Assert.AreEqual(1, counter);
 
                 // Call
                 control.CellFormatting -= dataGridViewCellFormattingEventHandler;
 
                 // Assert
-                object formattedValue2 = dataGridViewCell.FormattedValue; // Need to do this to fire the CellFormatting event.
+                object __ = dataGridViewCell.FormattedValue; // Need to do this to fire the CellFormatting event.
                 Assert.AreEqual(1, counter);
             }
         }

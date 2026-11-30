@@ -104,7 +104,7 @@ namespace Core.Common.Base.Test.Geometry
             // Call
             Action call = () =>
             {
-                Vector<double> result = first - second;
+                Vector<double> _ = first - second;
             };
 
             // Assert
@@ -122,7 +122,7 @@ namespace Core.Common.Base.Test.Geometry
             // Call
             Action call = () =>
             {
-                Vector<double> result = first - second;
+                Vector<double> _ = first - second;
             };
 
             // Assert
@@ -156,7 +156,7 @@ namespace Core.Common.Base.Test.Geometry
             // Call
             Action call = () =>
             {
-                Point2D result = point + vector;
+                Point2D _ = point + vector;
             };
 
             // Assert
@@ -174,7 +174,7 @@ namespace Core.Common.Base.Test.Geometry
             // Call
             Action call = () =>
             {
-                Point2D result = point + vector;
+                Point2D _ = point + vector;
             };
 
             // Assert
@@ -248,7 +248,7 @@ namespace Core.Common.Base.Test.Geometry
             // Call
             Action call = () =>
             {
-                Point2D result = originalPoint + vector3D;
+                Point2D _ = originalPoint + vector3D;
             };
 
             // Assert

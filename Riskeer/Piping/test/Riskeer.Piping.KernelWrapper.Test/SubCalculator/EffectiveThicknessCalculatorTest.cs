@@ -39,7 +39,7 @@ namespace Riskeer.Piping.KernelWrapper.Test.SubCalculator
 
             Assert.Throws<NullReferenceException>(() =>
             {
-                double x = calculator.EffectiveHeight;
+                double _ = calculator.EffectiveHeight;
             });
         }
     }
