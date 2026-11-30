@@ -449,8 +449,8 @@ namespace Riskeer.WaveImpactAsphaltCover.Integration.Test
             }
 
             // Assert
-            calculatorFactory.Received(GetWaterLevels(calculation, assessmentSection).Count())
-                             .CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
+            int nrOfCalculators = GetWaterLevels(calculation, assessmentSection).Count();
+            calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
 
             HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
                 assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);

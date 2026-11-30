@@ -146,13 +146,12 @@ namespace Riskeer.Integration.Service.Test
                 calculatorFactory.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>());
             });
 
-            HydraulicBoundaryCalculationSettings expectedCalculationSettings =
-                HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData,
-                                                                           hydraulicBoundaryLocation);
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
 
             foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
             {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedCalculationSettings, actualSettings);
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
             }
         }
 
@@ -232,13 +231,12 @@ namespace Riskeer.Integration.Service.Test
                 calculatorFactory.CreateDunesBoundaryConditionsCalculator(Arg.Any<HydraRingCalculationSettings>());
             });
 
-            HydraulicBoundaryCalculationSettings expectedCalculationSettings =
-                HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData,
-                                                                           hydraulicBoundaryLocation);
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
 
             foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
             {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedCalculationSettings, actualSettings);
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
             }
         }
 

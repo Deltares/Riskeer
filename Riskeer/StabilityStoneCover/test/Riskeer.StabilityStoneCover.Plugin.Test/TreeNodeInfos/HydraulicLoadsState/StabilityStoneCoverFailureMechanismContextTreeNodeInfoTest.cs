@@ -290,8 +290,9 @@ namespace Riskeer.StabilityStoneCover.Plugin.Test.TreeNodeInfos.HydraulicLoadsSt
                 Assert.AreEqual(3, calculationA.Output.ColumnsOutput.Count());
                 Assert.AreEqual(3, calculationB.Output.BlocksOutput.Count());
                 Assert.AreEqual(3, calculationB.Output.ColumnsOutput.Count());
-                calculatorFactory.Received(12).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
             }
+
+            calculatorFactory.Received(12).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
 
             HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
                 assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);

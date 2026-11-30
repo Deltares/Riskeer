@@ -2270,13 +2270,12 @@ namespace Riskeer.GrassCoverErosionInwards.Service.Test
             calculatorFactory.Received(1).CreateDikeHeightCalculator(Arg.Any<HydraRingCalculationSettings>());
             calculatorFactory.Received(1).CreateOvertoppingRateCalculator(Arg.Any<HydraRingCalculationSettings>());
 
-            HydraulicBoundaryCalculationSettings expectedCalculationSettings =
-                HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData,
-                                                                           hydraulicBoundaryLocation);
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
 
             foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
             {
-                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedCalculationSettings, actualSettings);
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
             }
         }
 
