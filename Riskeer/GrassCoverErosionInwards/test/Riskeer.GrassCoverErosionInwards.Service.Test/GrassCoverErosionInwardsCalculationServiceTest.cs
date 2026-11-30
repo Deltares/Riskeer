@@ -2233,15 +2233,15 @@ namespace Riskeer.GrassCoverErosionInwards.Service.Test
             var actualSettingsList = new List<HydraRingCalculationSettings>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateOvertoppingCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateOvertoppingCalculator(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateOvertoppingCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(overtoppingCalculator);
-            calculatorFactory.When(cf => cf.CreateDikeHeightCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateDikeHeightCalculator(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateDikeHeightCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(dikeHeightCalculator);
-            calculatorFactory.When(cf => cf.CreateOvertoppingRateCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateOvertoppingRateCalculator(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateOvertoppingRateCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(overtoppingRateCalculator);

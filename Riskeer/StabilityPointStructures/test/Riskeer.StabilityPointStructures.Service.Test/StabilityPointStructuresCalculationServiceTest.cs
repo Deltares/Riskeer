@@ -1479,10 +1479,10 @@ namespace Riskeer.StabilityPointStructures.Service.Test
             var calculator = new TestStructuresCalculator<StructuresStabilityPointCalculationInput>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
                                                  calculationSettings, (HydraRingCalculationSettings) callInfo[0]));
-            calculatorFactory.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             var calculation = new TestStabilityPointStructuresCalculationScenario
@@ -1503,7 +1503,7 @@ namespace Riskeer.StabilityPointStructures.Service.Test
 
             // Assert
             calculatorFactory.Received(1).CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(
-                Arg.Is<HydraRingCalculationSettings>(s => s != null));
+                Arg.Any<HydraRingCalculationSettings>());
         }
 
         [Test]

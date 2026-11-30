@@ -192,7 +192,7 @@ namespace Riskeer.Common.Service.Test
                 Converged = true
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateWaveHeightCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateWaveHeightCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
             var hydraulicBoundaryLocation = new TestHydraulicBoundaryLocation(locationName);
 

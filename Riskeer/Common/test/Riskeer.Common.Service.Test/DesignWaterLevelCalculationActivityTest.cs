@@ -151,9 +151,9 @@ namespace Riskeer.Common.Service.Test
             HydraRingCalculationSettings actualSettings = null;
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateDesignWaterLevelCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateDesignWaterLevelCalculator(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => actualSettings = (HydraRingCalculationSettings) callInfo[0]);
-            calculatorFactory.CreateDesignWaterLevelCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateDesignWaterLevelCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             var hydraulicBoundaryLocation = new TestHydraulicBoundaryLocation(locationName);

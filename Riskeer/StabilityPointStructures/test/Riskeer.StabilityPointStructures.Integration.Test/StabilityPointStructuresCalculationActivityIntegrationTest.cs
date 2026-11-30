@@ -309,7 +309,7 @@ namespace Riskeer.StabilityPointStructures.Integration.Test
             HydraRingCalculationSettings actualSettings = null;
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => actualSettings = (HydraRingCalculationSettings) callInfo[0]);
 
             var failureMechanism = new StabilityPointStructuresFailureMechanism();

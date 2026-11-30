@@ -483,7 +483,7 @@ namespace Riskeer.Integration.Plugin.Test.TreeNodeInfos
             var actualSettingsList = new List<HydraRingCalculationSettings>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.When(cf => cf.CreateWaveHeightCalculator(Arg.Is<HydraRingCalculationSettings>(s => s != null)))
+            calculatorFactory.When(cf => cf.CreateWaveHeightCalculator(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateWaveHeightCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(waveHeightCalculator);

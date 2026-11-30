@@ -359,7 +359,7 @@ namespace Riskeer.Common.Service.Test.Structures
                 IllustrationPointsResult = new TestGeneralResult()
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             const string performedCalculationMessage = "Calculation successful";
@@ -410,7 +410,7 @@ namespace Riskeer.Common.Service.Test.Structures
                 IllustrationPointsParserErrorMessage = parserMessage
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             const string performedCalculationMessage = "Calculation successful";
@@ -459,7 +459,7 @@ namespace Riskeer.Common.Service.Test.Structures
                 IllustrationPointsParserErrorMessage = "Parser error"
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             const string performedCalculationMessage = "Calculation successful";
@@ -507,7 +507,7 @@ namespace Riskeer.Common.Service.Test.Structures
                 IllustrationPointsResult = TestGeneralResult.CreateGeneralResultWithSubMechanismIllustrationPoints()
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             const string performedCalculationMessage = "Calculation successful";
@@ -560,7 +560,7 @@ namespace Riskeer.Common.Service.Test.Structures
                 IllustrationPointsResult = GeneralResultTestFactory.CreateGeneralResultWithDuplicateStochasts()
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             const string performedCalculationMessage = "Calculation successful";
@@ -616,7 +616,7 @@ namespace Riskeer.Common.Service.Test.Structures
             };
             var calculator = new TestStructuresCalculator<ExceedanceProbabilityCalculationInput>();
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             var messageProvider = Substitute.For<IStructuresCalculationMessageProvider>();
@@ -659,7 +659,7 @@ namespace Riskeer.Common.Service.Test.Structures
                 LastErrorFileContent = lastErrorFileContent
             };
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
-            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Is<HydraRingCalculationSettings>(s => s != null))
+            calculatorFactory.CreateStructuresCalculator<ExceedanceProbabilityCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 
             const string calculationFailedMessage = "Calculation failed";
