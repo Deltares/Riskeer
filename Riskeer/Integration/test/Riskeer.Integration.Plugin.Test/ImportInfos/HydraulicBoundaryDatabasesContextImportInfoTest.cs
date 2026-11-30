@@ -104,7 +104,6 @@ namespace Riskeer.Integration.Plugin.Test.ImportInfos
         public void CreateFileImporter_Always_ReturnFileImporter()
         {
             // Setup
-            var gui = Substitute.For<IGui>();
             var importTarget = new HydraulicBoundaryDatabasesContext(new HydraulicBoundaryData(), new AssessmentSection(AssessmentSectionComposition.Dike));
 
             // Call

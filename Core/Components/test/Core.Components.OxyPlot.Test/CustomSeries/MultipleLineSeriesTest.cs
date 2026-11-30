@@ -144,7 +144,7 @@ namespace Core.Components.OxyPlot.Test.CustomSeries
                 series.Color,
                 series.StrokeThickness,
                 series.EdgeRenderingMode,
-                Arg.Is<double[]>(d => d.SequenceEqual(dashes ?? style.Value.GetDashArray())),
+                Arg.Is<double[]>(d => d.SequenceEqual(expectedDashes)),
                 Arg.Any<LineJoin>());
         }
 
@@ -196,7 +196,7 @@ namespace Core.Components.OxyPlot.Test.CustomSeries
                 series.Color,
                 series.StrokeThickness,
                 series.EdgeRenderingMode,
-                Arg.Is<double[]>(d => d.SequenceEqual(dashes ?? style.Value.GetDashArray())),
+                Arg.Is<double[]>(d => d.SequenceEqual(expectedDashes)),
                 Arg.Any<LineJoin>());
         }
     }
