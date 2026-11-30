@@ -20,6 +20,7 @@
 // All rights reserved.
 
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -966,11 +967,11 @@ namespace Riskeer.StabilityStoneCover.Plugin.Test.TreeNodeInfos
             gui.Get(context, treeViewCommands).Returns(menuBuilder);
             gui.MainWindow.Returns(mainWindow);
 
-            HydraRingCalculationSettings actualSettings = null;
+            var actualSettingsList = new List<HydraRingCalculationSettings>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>()))
-                             .Do(callInfo => actualSettings = callInfo.Arg<HydraRingCalculationSettings>());
+                             .Do(callInfo => actualSettingsList.Add(callInfo.Arg<HydraRingCalculationSettings>()));
 
             plugin.Gui = gui;
 
@@ -995,9 +996,15 @@ namespace Riskeer.StabilityStoneCover.Plugin.Test.TreeNodeInfos
                 Assert.AreEqual(3, calculation.Output.ColumnsOutput.Count());
             }
 
-            HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                HydraulicBoundaryCalculationSettingsFactory.CreateSettings(assessmentSection.HydraulicBoundaryData,
-                                                                           hydraulicBoundaryLocation), actualSettings);
+            calculatorFactory.Received(6).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
+
+            HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
+                assessmentSection.HydraulicBoundaryData, hydraulicBoundaryLocation);
+
+            foreach (HydraRingCalculationSettings actualSettings in actualSettingsList)
+            {
+                HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(expectedSettings, actualSettings);
+            }
         }
 
         [Test]
