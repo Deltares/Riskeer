@@ -504,7 +504,7 @@ rxversion="13.0">
 		False
 	</plugins.wpfnative.enablewpfdebug>
 	<plugins.wpfnative.applicationtrees>
-		WpfImprovedOnly
+		UiaPreferred
 	</plugins.wpfnative.applicationtrees>
 	<plugins.wpfnative.proc.ignorelist>
 	</plugins.wpfnative.proc.ignorelist>
