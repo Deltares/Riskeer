@@ -1321,7 +1321,6 @@ namespace Riskeer.GrassCoverErosionInwards.Plugin.Test.TreeNodeInfos
             gui.Get(groupContext, treeViewCommands).Returns(menuBuilder);
             gui.MainWindow.Returns(mainWindow);
 
-            int nrOfCalculators = failureMechanism.Calculations.Count();
             var actualSettingsList = new List<HydraRingCalculationSettings>();
 
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
@@ -1363,6 +1362,7 @@ namespace Riskeer.GrassCoverErosionInwards.Plugin.Test.TreeNodeInfos
                 });
             }
 
+            int nrOfCalculators = failureMechanism.Calculations.Count();
             calculatorFactory.Received(nrOfCalculators).CreateOvertoppingCalculator(Arg.Any<HydraRingCalculationSettings>());
 
             HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(

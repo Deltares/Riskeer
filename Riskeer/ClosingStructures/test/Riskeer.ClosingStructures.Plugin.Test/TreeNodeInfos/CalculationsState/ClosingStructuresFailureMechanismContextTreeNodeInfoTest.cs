@@ -348,7 +348,6 @@ namespace Riskeer.ClosingStructures.Plugin.Test.TreeNodeInfos.CalculationsState
 
             gui.MainWindow.Returns(mainWindow);
 
-            int nrOfCalculators = failureMechanism.Calculations.Count();
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresClosureCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
@@ -392,6 +391,7 @@ namespace Riskeer.ClosingStructures.Plugin.Test.TreeNodeInfos.CalculationsState
                     Assert.AreEqual("Uitvoeren van berekening 'B' is gelukt.", messageList[13]);
                 });
 
+                int nrOfCalculators = failureMechanism.Calculations.Count();
                 calculatorFactory.Received(nrOfCalculators).CreateStructuresCalculator<StructuresClosureCalculationInput>(
                     Arg.Any<HydraRingCalculationSettings>());
             }

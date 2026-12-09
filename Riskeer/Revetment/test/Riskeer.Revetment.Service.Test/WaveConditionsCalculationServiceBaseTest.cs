@@ -580,7 +580,6 @@ namespace Riskeer.Revetment.Service.Test
             };
 
             var calculator = new TestWaveConditionsCosineCalculator();
-            int nrOfCalculators = input.GetWaterLevels(waterLevel).Count();
 
             var actualSettingsList = new List<HydraRingCalculationSettings>();
 
@@ -603,6 +602,7 @@ namespace Riskeer.Revetment.Service.Test
             }
 
             // Assert
+            int nrOfCalculators = input.GetWaterLevels(waterLevel).Count();
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
 
             HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(
@@ -637,8 +637,6 @@ namespace Riskeer.Revetment.Service.Test
                 UpperBoundaryRevetment = waterLevelUpperBoundaryRevetment,
                 LowerBoundaryRevetment = waterLevelLowerBoundaryRevetment
             };
-
-            int nrOfCalculators = input.GetWaterLevels(waterLevel).Count();
 
             var calculatorThatFails = new TestWaveConditionsCosineCalculator
             {
@@ -702,6 +700,7 @@ namespace Riskeer.Revetment.Service.Test
                 Assert.AreEqual("Berekening is mislukt voor alle waterstanden.", exception.Message);
             }
 
+            int nrOfCalculators = input.GetWaterLevels(waterLevel).Count();
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 

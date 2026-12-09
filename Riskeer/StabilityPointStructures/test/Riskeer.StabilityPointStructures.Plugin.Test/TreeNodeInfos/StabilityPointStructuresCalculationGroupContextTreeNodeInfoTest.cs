@@ -1348,8 +1348,6 @@ namespace Riskeer.StabilityPointStructures.Plugin.Test.TreeNodeInfos
             gui.Get(groupContext, treeViewCommands).Returns(menuBuilder);
             gui.MainWindow.Returns(mainWindow);
 
-            int nrOfCalculators = failureMechanism.Calculations.Count();
-
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
@@ -1393,6 +1391,7 @@ namespace Riskeer.StabilityPointStructures.Plugin.Test.TreeNodeInfos
                     Assert.AreEqual("Uitvoeren van berekening 'B' is gelukt.", messageList[13]);
                 });
 
+                int nrOfCalculators = failureMechanism.Calculations.Count();
                 calculatorFactory.Received(nrOfCalculators).CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(
                     Arg.Any<HydraRingCalculationSettings>());
             }

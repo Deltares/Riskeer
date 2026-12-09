@@ -499,7 +499,8 @@ namespace Core.Gui.Test
             if (!saveExistingProject)
             {
                 projectOwner.Received(1).SetProject(project, filePath);
-            }else
+            }
+            else
             {
                 projectOwner.DidNotReceive().SetProject(project, filePath);
             }

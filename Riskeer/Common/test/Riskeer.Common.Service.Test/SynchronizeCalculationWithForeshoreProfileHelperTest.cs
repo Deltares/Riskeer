@@ -67,6 +67,7 @@ namespace Riskeer.Common.Service.Test
             // Assert
             calculationInput.Received(1).SynchronizeForeshoreProfileInput();
             calculationInput.Received(1).NotifyObservers();
+
             if (hasOutput)
             {
                 calculation.Received(1).ClearOutput();

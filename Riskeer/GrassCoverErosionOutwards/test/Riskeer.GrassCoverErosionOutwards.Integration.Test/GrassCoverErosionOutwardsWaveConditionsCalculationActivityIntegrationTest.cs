@@ -110,8 +110,6 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                                                                                                                                         failureMechanism,
                                                                                                                                         assessmentSection);
 
-            int nrOfCalculators = GetNrOfCalculators(calculation, assessmentSection);
-
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(new TestWaveConditionsCosineCalculator());
@@ -135,6 +133,7 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                 }
             }
 
+            int nrOfCalculators = GetNrOfCalculators(calculation, assessmentSection);
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 
@@ -326,8 +325,6 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                                                                                                                                         failureMechanism,
                                                                                                                                         assessmentSection);
 
-            int nrOfCalculators = GetNrOfCalculators(calculation, assessmentSection);
-
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(new TestWaveConditionsCosineCalculator());
@@ -342,6 +339,7 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                 Assert.AreEqual(3, calculation.Output.WaveRunUpOutput.Count());
             }
 
+            int nrOfCalculators = GetNrOfCalculators(calculation, assessmentSection);
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 
@@ -364,8 +362,6 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                 LastErrorFileContent = lastErrorFileContent
             };
 
-            int nrOfCalculators = GetWaterLevels(calculation, assessmentSection).Count();
-
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
@@ -384,6 +380,7 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                 Assert.AreEqual(ActivityState.Failed, activity.State);
             }
 
+            int nrOfCalculators = GetWaterLevels(calculation, assessmentSection).Count();
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 
@@ -411,8 +408,6 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                 LastErrorFileContent = lastErrorFileContent
             };
 
-            int nrOfCalculators = GetWaterLevels(calculation, assessmentSection).Count();
-
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(waveConditionsCosineCalculator);
@@ -426,6 +421,7 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
                 Assert.IsNull(calculation.Output);
             }
 
+            int nrOfCalculators = GetWaterLevels(calculation, assessmentSection).Count();
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
         }
 
@@ -446,7 +442,6 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
             CalculatableActivity activity = GrassCoverErosionOutwardsCalculationActivityFactory.CreateWaveConditionsCalculationActivity(calculation,
                                                                                                                                         failureMechanism,
                                                                                                                                         assessmentSection);
-            int nrOfCalculators = GetNrOfCalculators(calculation, assessmentSection);
 
             var actualSettingsList = new List<HydraRingCalculationSettings>();
 
@@ -461,6 +456,7 @@ namespace Riskeer.GrassCoverErosionOutwards.Integration.Test
             }
 
             // Assert
+            int nrOfCalculators = GetNrOfCalculators(calculation, assessmentSection);
             calculatorFactory.Received(nrOfCalculators).CreateWaveConditionsCosineCalculator(Arg.Any<HydraRingCalculationSettings>());
 
             HydraulicBoundaryCalculationSettings expectedSettings = HydraulicBoundaryCalculationSettingsFactory.CreateSettings(

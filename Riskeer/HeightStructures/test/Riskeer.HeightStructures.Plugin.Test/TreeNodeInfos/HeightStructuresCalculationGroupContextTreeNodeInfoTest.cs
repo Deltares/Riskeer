@@ -909,8 +909,6 @@ namespace Riskeer.HeightStructures.Plugin.Test.TreeNodeInfos
                                                                            failureMechanism,
                                                                            assessmentSection);
 
-            int nrOfCalculators = failureMechanism.Calculations.Count();
-
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
@@ -961,6 +959,7 @@ namespace Riskeer.HeightStructures.Plugin.Test.TreeNodeInfos
                 });
             }
 
+            int nrOfCalculators = failureMechanism.Calculations.Count();
             calculatorFactory.Received(nrOfCalculators).CreateStructuresCalculator<StructuresOvertoppingCalculationInput>(
                 Arg.Any<HydraRingCalculationSettings>());
         }
