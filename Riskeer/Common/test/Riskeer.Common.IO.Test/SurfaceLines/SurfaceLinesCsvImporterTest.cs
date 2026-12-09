@@ -1446,7 +1446,7 @@ namespace Riskeer.Common.IO.Test.SurfaceLines
 
             var strategy = Substitute.For<ISurfaceLineUpdateDataStrategy<IMechanismSurfaceLine>>();
             strategy.UpdateSurfaceLinesWithImportedData(Arg.Is<IMechanismSurfaceLine[]>(msl => msl != null),
-                                                        Arg.Is<string>(sfp => sfp == filePath))
+                                                        filePath)
                     .Throws(new UpdateDataException("Exception message"));
             var configuration = new SurfaceLinesCsvImporterConfiguration<IMechanismSurfaceLine>(transformer, strategy);
             var importer = new SurfaceLinesCsvImporter<IMechanismSurfaceLine>(surfaceLines, filePath, messageProvider, configuration);

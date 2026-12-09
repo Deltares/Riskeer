@@ -90,8 +90,7 @@ namespace Core.Components.DotSpatial.Test.MapFunctions
 
             // Assert
             Assert.IsTrue(map.IsBusy);
-            map.Received(1).Invalidate(
-                Arg.Is<Rectangle>(m => m.Equals(expectedRectangle)));
+            map.Received(1).Invalidate(expectedRectangle);
         }
 
         [Test]

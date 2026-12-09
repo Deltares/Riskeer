@@ -378,7 +378,7 @@ namespace Riskeer.Integration.IO.Test.Importers
             handler.When(h => h.AddHydraulicBoundaryDatabase(Arg.Is<ReadHydraulicBoundaryDatabase>(db => db != null),
                                                              Arg.Is<ReadHydraulicLocationConfigurationDatabase>(db => db != null),
                                                              Arg.Is<IEnumerable<long>>(eli => eli != null),
-                                                             Arg.Is<string>(fp => fp == filePath)))
+                                                             filePath))
                    .Do(callInfo =>
                    {
                        var readHydraulicBoundaryDatabase = callInfo.Arg<ReadHydraulicBoundaryDatabase>();
@@ -406,7 +406,7 @@ namespace Riskeer.Integration.IO.Test.Importers
             handler.Received(1).AddHydraulicBoundaryDatabase(Arg.Is<ReadHydraulicBoundaryDatabase>(db => db != null),
                                                              Arg.Is<ReadHydraulicLocationConfigurationDatabase>(db => db != null),
                                                              Arg.Is<IEnumerable<long>>(eli => eli != null),
-                                                             Arg.Is<string>(fp => fp == filePath));
+                                                             filePath);
         }
 
         [Test]

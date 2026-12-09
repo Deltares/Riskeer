@@ -129,9 +129,9 @@ namespace Core.Gui.Test.Forms.Log
             appender.DoAppend(logEvent);
 
             // Assert
-            messageWindow.Received(1).AddMessage(Arg.Is<Level>(actualLevel => actualLevel == level),
+            messageWindow.Received(1).AddMessage(level,
                                                  Arg.Is<DateTime>(time => time - dataTime <= new TimeSpan(0, 0, 0, 0, 5)),
-                                                 Arg.Is<string>(actualText => actualText == expectedText));
+                                                 expectedText);
         }
 
         [Test]
@@ -160,9 +160,9 @@ namespace Core.Gui.Test.Forms.Log
             appender.DoAppend(logEvent);
 
             // Assert
-            messageWindow.Received(1).AddMessage(Arg.Is<Level>(actualLevel => actualLevel == level),
+            messageWindow.Received(1).AddMessage(level,
                                                  Arg.Is<DateTime>(time => time - dataTime <= new TimeSpan(0, 0, 0, 0, 2)),
-                                                 Arg.Is<string>(actualText => actualText == messageText));
+                                                 messageText);
         }
 
         [Test]
@@ -190,9 +190,9 @@ namespace Core.Gui.Test.Forms.Log
             appender.DoAppend(logEvent);
 
             // Assert
-            messageWindow.Received(1).AddMessage(Arg.Is<Level>(actualLevel => actualLevel == level),
+            messageWindow.Received(1).AddMessage(level,
                                                  Arg.Is<DateTime>(time => time - dataTime <= new TimeSpan(0, 0, 0, 0, 2)),
-                                                 Arg.Is<string>(actualText => actualText == messageText));
+                                                 messageText);
         }
 
         [Test]
@@ -220,9 +220,9 @@ namespace Core.Gui.Test.Forms.Log
             appender.DoAppend(logEvent);
 
             // Assert
-            messageWindow.Received(1).AddMessage(Arg.Is<Level>(actualLevel => actualLevel == level),
+            messageWindow.Received(1).AddMessage(level,
                                                  Arg.Is<DateTime>(time => time - dataTime <= new TimeSpan(0, 0, 0, 0, 2)),
-                                                 Arg.Is<string>(actualText => actualText == expectedText));
+                                                 expectedText);
         }
 
         [Test]
