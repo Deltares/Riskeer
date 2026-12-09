@@ -125,10 +125,10 @@ namespace Riskeer.Common.IO.Test.FileImporters
             updateStrategy.When(us => us.UpdateSectionsWithImportedData(Arg.Any<IEnumerable<FailureMechanismSection>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              var sections = (IEnumerable<FailureMechanismSection>) callInfo.Args()[0];
+                              var sections = callInfo.Arg<IEnumerable<FailureMechanismSection>>();
                               Assert.AreEqual(sectionCount, sections.Count());
                               AssertSectionsAreValidForReferenceLine(sections, importReferenceLine);
-                              Assert.AreEqual(sectionsFilePath, callInfo.Args()[1]);
+                              Assert.AreEqual(sectionsFilePath, callInfo.Arg<string>());
                           });
 
             var messageProvider = Substitute.For<IImporterMessageProvider>();
@@ -162,10 +162,10 @@ namespace Riskeer.Common.IO.Test.FileImporters
             updateStrategy.When(us => us.UpdateSectionsWithImportedData(Arg.Any<IEnumerable<FailureMechanismSection>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              var sections = (IEnumerable<FailureMechanismSection>) callInfo.Args()[0];
+                              var sections = callInfo.Arg<IEnumerable<FailureMechanismSection>>();
                               Assert.AreEqual(7, sections.Count());
                               AssertSectionsAreValidForReferenceLine(sections, importReferenceLine);
-                              Assert.AreEqual(sectionsFilePath, callInfo.Args()[1]);
+                              Assert.AreEqual(sectionsFilePath, callInfo.Arg<string>());
                           });
             var messageProvider = Substitute.For<IImporterMessageProvider>();
             var importer = new FailureMechanismSectionsImporter(failureMechanism, importReferenceLine, sectionsFilePath, updateStrategy, messageProvider);
@@ -581,10 +581,10 @@ namespace Riskeer.Common.IO.Test.FileImporters
             updateStrategy.When(us => us.UpdateSectionsWithImportedData(Arg.Any<IEnumerable<FailureMechanismSection>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              var sections = (IEnumerable<FailureMechanismSection>) callInfo.Args()[0];
+                              var sections = callInfo.Arg<IEnumerable<FailureMechanismSection>>();
                               Assert.AreEqual(62, sections.Count());
                               AssertSectionsAreValidForReferenceLine(sections, importReferenceLine);
-                              Assert.AreEqual(sectionsFilePath, callInfo.Args()[1]);
+                              Assert.AreEqual(sectionsFilePath, callInfo.Arg<string>());
                           });
 
             var messageProvider = Substitute.For<IImporterMessageProvider>();
@@ -662,7 +662,7 @@ namespace Riskeer.Common.IO.Test.FileImporters
 
             handler.When(h => h.Update(Arg.Is<ReferenceLine>(rl => rl != null),
                                        Arg.Is<ReferenceLine>(rl => rl != null)))
-                   .Do(callInfo => referenceLine = (ReferenceLine) callInfo.Args()[1]);
+                   .Do(callInfo => referenceLine = callInfo.ArgAt<ReferenceLine>(1));
 
             var referenceLineImporter = new ReferenceLineImporter(referenceLine, handler, referenceLineFilePath);
             referenceLineImporter.Import();

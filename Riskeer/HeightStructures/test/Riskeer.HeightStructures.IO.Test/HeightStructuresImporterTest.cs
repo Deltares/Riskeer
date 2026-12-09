@@ -123,9 +123,9 @@ namespace Riskeer.HeightStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<HeightStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                        var readStructures = (IEnumerable<HeightStructure>) callInfo[0];
+                        var readStructures = callInfo.Arg<IEnumerable<HeightStructure>>();
                         Assert.AreEqual(1, readStructures.Count());
                         HeightStructure structure = readStructures.First();
                         Assert.AreEqual(0.12, structure.LevelCrestStructure.StandardDeviation.Value);
@@ -207,9 +207,9 @@ namespace Riskeer.HeightStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<HeightStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                        var readStructures = (IEnumerable<HeightStructure>) callInfo[0];
+                        var readStructures = callInfo.Arg<IEnumerable<HeightStructure>>();
                         Assert.AreEqual(1, readStructures.Count());
                         HeightStructure structure = readStructures.First();
                         var defaultStructure = new HeightStructure(new HeightStructure.ConstructionProperties
@@ -263,9 +263,9 @@ namespace Riskeer.HeightStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<HeightStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                        var readStructures = (IEnumerable<HeightStructure>) callInfo[0];
+                        var readStructures = callInfo.Arg<IEnumerable<HeightStructure>>();
                         Assert.AreEqual(1, readStructures.Count());
                         HeightStructure structure = readStructures.First();
                         var defaultStructure = new HeightStructure(new HeightStructure.ConstructionProperties
@@ -319,9 +319,9 @@ namespace Riskeer.HeightStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<HeightStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                        var readStructures = (IEnumerable<HeightStructure>) callInfo[0];
+                        var readStructures = callInfo.Arg<IEnumerable<HeightStructure>>();
                         Assert.AreEqual(4, readStructures.Count());
                     });
 
@@ -361,9 +361,9 @@ namespace Riskeer.HeightStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<HeightStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                        var readStructures = (IEnumerable<HeightStructure>) callInfo[0];
+                        var readStructures = callInfo.Arg<IEnumerable<HeightStructure>>();
                         Assert.AreEqual(1, readStructures.Count());
                     });
 

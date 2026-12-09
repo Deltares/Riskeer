@@ -175,8 +175,8 @@ namespace Riskeer.Common.IO.Test.FileImporters
             strategy.When(s => s.UpdateForeshoreProfilesWithImportedData(Arg.Any<IEnumerable<ForeshoreProfile>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreSame(filePath, callInfo.Args()[1]);
-                        Assert.AreEqual(5, ((IEnumerable<ForeshoreProfile>) callInfo.Args()[0])!.Count());
+                        Assert.AreSame(filePath, callInfo.Arg<string>());
+                        Assert.AreEqual(5, callInfo.Arg<IEnumerable<ForeshoreProfile>>().Count());
                     });
 
             var messageProvider = Substitute.For<IImporterMessageProvider>();
@@ -258,8 +258,8 @@ namespace Riskeer.Common.IO.Test.FileImporters
             strategy.When(s => s.UpdateForeshoreProfilesWithImportedData(Arg.Any<IEnumerable<ForeshoreProfile>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreSame(filePath, callInfo.Args()[1]);
-                        Assert.AreEqual(5, ((IEnumerable<ForeshoreProfile>) callInfo.Args()[0])!.Count());
+                        Assert.AreSame(filePath, callInfo.Arg<string>());
+                        Assert.AreEqual(5, callInfo.Arg<IEnumerable<ForeshoreProfile>>().Count());
                     });
 
             const string expectedAddingDataToModelMessage = "Adding data to model";
@@ -315,8 +315,8 @@ namespace Riskeer.Common.IO.Test.FileImporters
             strategy.When(s => s.UpdateForeshoreProfilesWithImportedData(Arg.Any<IEnumerable<ForeshoreProfile>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreSame(filePath, callInfo.Args()[1]);
-                        var readForeshoreProfiles = (IEnumerable<ForeshoreProfile>) callInfo.Args()[0];
+                        Assert.AreSame(filePath, callInfo.Arg<string>());
+                        var readForeshoreProfiles = callInfo.Arg<IEnumerable<ForeshoreProfile>>();
                         ForeshoreProfile[] readForeshoreProfilesArray = readForeshoreProfiles.ToArray();
                         Assert.AreEqual(5, readForeshoreProfilesArray.Length);
 
@@ -381,8 +381,8 @@ namespace Riskeer.Common.IO.Test.FileImporters
             strategy.When(s => s.UpdateForeshoreProfilesWithImportedData(Arg.Any<IEnumerable<ForeshoreProfile>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreSame(filePath, callInfo.Args()[1]);
-                        Assert.AreEqual(5, ((IEnumerable<ForeshoreProfile>) callInfo.Args()[0])!.Count());
+                        Assert.AreSame(filePath, callInfo.Arg<string>());
+                        Assert.AreEqual(5, callInfo.Arg<IEnumerable<ForeshoreProfile>>().Count());
                     });
 
             const string expectedAddingDataToModelMessage = "Adding data to model";

@@ -397,7 +397,7 @@ namespace Riskeer.StabilityPointStructures.Plugin.Test.TreeNodeInfos
                                  .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
                                                      HydraulicBoundaryCalculationSettingsFactory.CreateSettings(hydraulicBoundaryData,
                                                                                                                 hydraulicBoundaryLocation),
-                                                     (HydraRingCalculationSettings) callInfo[0]));
+                                                     callInfo.Arg<HydraRingCalculationSettings>()));
                 calculatorFactory.CreateStructuresCalculator<StructuresStabilityPointCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                                  .Returns(new TestStructuresCalculator<StructuresStabilityPointCalculationInput>());
 

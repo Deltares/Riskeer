@@ -765,7 +765,7 @@ namespace Riskeer.ClosingStructures.Service.Test
             var calculatorFactory = Substitute.For<IHydraRingCalculatorFactory>();
             calculatorFactory.When(cf => cf.CreateStructuresCalculator<StructuresClosureCalculationInput>(Arg.Any<HydraRingCalculationSettings>()))
                              .Do(callInfo => HydraRingCalculationSettingsTestHelper.AssertHydraRingCalculationSettings(
-                                                 calculationSettings, (HydraRingCalculationSettings) callInfo[0]));
+                                                 calculationSettings, callInfo.Arg<HydraRingCalculationSettings>()));
             calculatorFactory.CreateStructuresCalculator<StructuresClosureCalculationInput>(Arg.Any<HydraRingCalculationSettings>())
                              .Returns(calculator);
 

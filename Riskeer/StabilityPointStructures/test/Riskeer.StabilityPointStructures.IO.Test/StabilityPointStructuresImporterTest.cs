@@ -111,9 +111,9 @@ namespace Riskeer.StabilityPointStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<StabilityPointStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                              var structures = (IEnumerable<StabilityPointStructure>) callInfo[0];
+                              var structures = callInfo.Arg<IEnumerable<StabilityPointStructure>>();
 
                               Assert.AreEqual(1, structures.Count());
                               StabilityPointStructure structure = structures.First();
@@ -224,8 +224,8 @@ namespace Riskeer.StabilityPointStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<StabilityPointStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
-                              Assert.AreEqual(4, ((IEnumerable<StabilityPointStructure>) callInfo[0]).Count());
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
+                              Assert.AreEqual(4, callInfo.Arg<IEnumerable<StabilityPointStructure>>().Count());
                           });
 
             var referencePoints = new List<Point2D>
@@ -268,9 +268,9 @@ namespace Riskeer.StabilityPointStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<StabilityPointStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                              var readStructures = (IEnumerable<StabilityPointStructure>) callInfo[0];
+                              var readStructures = callInfo.Arg<IEnumerable<StabilityPointStructure>>();
 
                               Assert.AreEqual(1, readStructures.Count());
                               StabilityPointStructure importedStructure = readStructures.First();
@@ -331,9 +331,9 @@ namespace Riskeer.StabilityPointStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<StabilityPointStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                              var readStructures = (IEnumerable<StabilityPointStructure>) callInfo[0];
+                              var readStructures = callInfo.Arg<IEnumerable<StabilityPointStructure>>();
 
                               Assert.AreEqual(1, readStructures.Count());
                               StabilityPointStructure importedStructure = readStructures.First();
@@ -393,8 +393,8 @@ namespace Riskeer.StabilityPointStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<StabilityPointStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
-                        var readStructures = (IEnumerable<StabilityPointStructure>) callInfo[0];
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
+                        var readStructures = callInfo.Arg<IEnumerable<StabilityPointStructure>>();
                         Assert.AreEqual(1, readStructures.Count());
                     });
 

@@ -87,8 +87,8 @@ namespace Riskeer.Common.IO.Test.ReferenceLines
                                        Arg.Is<ReferenceLine>(rl => rl != null)))
                    .Do(callInfo =>
                    {
-                       Assert.AreSame(originalReferenceLine, callInfo.Args()[0]);
-                       Point2D[] point2Ds = ((ReferenceLine) callInfo.Args()[1]!).Points.ToArray();
+                       Assert.AreSame(originalReferenceLine, callInfo.ArgAt<ReferenceLine>(0));
+                       Point2D[] point2Ds = callInfo.ArgAt<ReferenceLine>(1).Points.ToArray();
                        Assert.AreEqual(803, point2Ds.Length);
                        Assert.AreEqual(193515.719, point2Ds[467].X, 1e-6);
                        Assert.AreEqual(511444.750, point2Ds[467].Y, 1e-6);
@@ -254,7 +254,7 @@ namespace Riskeer.Common.IO.Test.ReferenceLines
                                        Arg.Is<ReferenceLine>(rl => rl != null)))
                    .Do(callInfo =>
                    {
-                       Point2D[] point2Ds = ((ReferenceLine) callInfo.Args()[1])!.Points.ToArray();
+                       Point2D[] point2Ds = callInfo.ArgAt<ReferenceLine>(1).Points.ToArray();
                        Assert.AreEqual(803, point2Ds.Length);
                        Assert.AreEqual(195203.563, point2Ds[321].X, 1e-6);
                        Assert.AreEqual(512826.406, point2Ds[321].Y, 1e-6);

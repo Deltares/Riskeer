@@ -124,9 +124,9 @@ namespace Riskeer.ClosingStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<ClosingStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                              var closingStructures = (IEnumerable<ClosingStructure>) callInfo[0];
+                              var closingStructures = callInfo.Arg<IEnumerable<ClosingStructure>>();
                               Assert.AreEqual(1, closingStructures.Count());
 
                               ClosingStructure structure = closingStructures.First();
@@ -215,8 +215,8 @@ namespace Riskeer.ClosingStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<ClosingStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
-                              Assert.AreEqual(4, ((IEnumerable<ClosingStructure>) callInfo[0]).Count());
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
+                              Assert.AreEqual(4, callInfo.Arg<IEnumerable<ClosingStructure>>().Count());
                           });
 
             var referencePoints = new List<Point2D>
@@ -254,7 +254,7 @@ namespace Riskeer.ClosingStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<ClosingStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
 
                               var defaultStructure = new ClosingStructure(new ClosingStructure.ConstructionProperties
                               {
@@ -263,7 +263,7 @@ namespace Riskeer.ClosingStructures.IO.Test
                                   Id = "id"
                               });
 
-                              var readStructures = (IEnumerable<ClosingStructure>) callInfo[0];
+                              var readStructures = callInfo.Arg<IEnumerable<ClosingStructure>>();
                               Assert.AreEqual(1, readStructures.Count());
                               ClosingStructure importedStructure = readStructures.First();
                               DistributionAssert.AreEqual(defaultStructure.StorageStructureArea, importedStructure.StorageStructureArea);
@@ -312,7 +312,7 @@ namespace Riskeer.ClosingStructures.IO.Test
             updateStrategy.When(us => us.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<ClosingStructure>>(), Arg.Any<string>()))
                           .Do(callInfo =>
                           {
-                              Assert.AreEqual(filePath, callInfo[1]);
+                              Assert.AreEqual(filePath, callInfo.Arg<string>());
 
                               var defaultStructure = new ClosingStructure(new ClosingStructure.ConstructionProperties
                               {
@@ -321,7 +321,7 @@ namespace Riskeer.ClosingStructures.IO.Test
                                   Id = "id"
                               });
 
-                              var readStructures = (IEnumerable<ClosingStructure>) callInfo[0];
+                              var readStructures = callInfo.Arg<IEnumerable<ClosingStructure>>();
                               Assert.AreEqual(1, readStructures.Count());
                               ClosingStructure importedStructure = readStructures.First();
                               DistributionAssert.AreEqual(defaultStructure.StorageStructureArea, importedStructure.StorageStructureArea);
@@ -370,9 +370,9 @@ namespace Riskeer.ClosingStructures.IO.Test
             strategy.When(s => s.UpdateStructuresWithImportedData(Arg.Any<IEnumerable<ClosingStructure>>(), Arg.Any<string>()))
                     .Do(callInfo =>
                     {
-                        Assert.AreEqual(filePath, callInfo[1]);
+                        Assert.AreEqual(filePath, callInfo.Arg<string>());
 
-                        var readStructures = (IEnumerable<ClosingStructure>) callInfo[0];
+                        var readStructures = callInfo.Arg<IEnumerable<ClosingStructure>>();
                         Assert.AreEqual(1, readStructures.Count());
                     });
 
