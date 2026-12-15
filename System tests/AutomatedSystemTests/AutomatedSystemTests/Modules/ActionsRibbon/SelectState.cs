@@ -92,8 +92,8 @@ namespace AutomatedSystemTests.Modules.ActionsRibbon
 
             stateName = ConvertAliasToFullName(stateName);
             
-            Report.Log(ReportLevel.Info, "Mouse", "Mouse Left Click item 'RiskeerMainWindow.RibbonButtons.GenericRibbonButton' at Center.", repo.RiskeerMainWindow.RibbonButtons.GenericRibbonButtonInfo, new RecordItemIndex(1));
-            repo.RiskeerMainWindow.RibbonButtons.GenericRibbonButton.Click();
+            Report.Log(ReportLevel.Info, "Mouse", "Mouse Left Click item 'RiskeerMainWindow.GenericRibbonButton' at Center.", repo.RiskeerMainWindow.GenericRibbonButtonInfo, new RecordItemIndex(1));
+            repo.RiskeerMainWindow.GenericRibbonButton.Click();
             
             Report.Log(ReportLevel.Info, "Delay", "Waiting for 300ms.", new RecordItemIndex(2));
             Delay.Duration(300, false);

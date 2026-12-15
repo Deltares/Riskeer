@@ -82,8 +82,8 @@ namespace AutomatedSystemTests.Modules.ActionsDocumentView
             Report.Log(ReportLevel.Info, "Delay", "Waiting for 300ms.", new RecordItemIndex(0));
             Delay.Duration(300, false);
             
-            Report.Log(ReportLevel.Info, "Mouse", "Mouse Left Click item 'RiskeerMainWindow.ContainerMultipleViews.HeaderOpenViews.ViewCloseButton' at Center.", repo.RiskeerMainWindow.ContainerMultipleViews.HeaderOpenViews.ViewCloseButtonInfo, new RecordItemIndex(1));
-            repo.RiskeerMainWindow.ContainerMultipleViews.HeaderOpenViews.ViewCloseButton.Click();
+            Report.Log(ReportLevel.Info, "Mouse", "Mouse Left Click item 'RiskeerMainWindow.ContainerMultipleViews.ViewCloseButton' at Center.", repo.RiskeerMainWindow.ContainerMultipleViews.ViewCloseButtonInfo, new RecordItemIndex(1));
+            repo.RiskeerMainWindow.ContainerMultipleViews.ViewCloseButton.Click();
             
             Report.Log(ReportLevel.Info, "Delay", "Waiting for 200ms.", new RecordItemIndex(2));
             Delay.Duration(200, false);

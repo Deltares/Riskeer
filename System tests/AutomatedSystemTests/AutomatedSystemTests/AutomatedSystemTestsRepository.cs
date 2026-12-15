@@ -735,22 +735,22 @@ namespace AutomatedSystemTests
             AutomatedSystemTestsRepositoryFolders.RibbonFolder _ribbon;
             AutomatedSystemTestsRepositoryFolders.ContainerMultipleViewsFolder _containermultipleviews;
             AutomatedSystemTestsRepositoryFolders.GenericContainerMapViewTitleFolder _genericcontainermapviewtitle;
-            AutomatedSystemTestsRepositoryFolders.RibbonButtonsFolder _ribbonbuttons;
             RepoItemInfo _textlabelpanelonleftInfo;
+            RepoItemInfo _genericribbonbuttonInfo;
             RepoItemInfo _waterstandenbijvastedoelkansInfo;
 
             /// <summary>
             /// Creates a new RiskeerMainWindow  folder.
             /// </summary>
             public RiskeerMainWindowAppFolder(RepoGenBaseFolder parentFolder) :
-                    base("RiskeerMainWindow", "/form[@name='RiskeerMainWindow']", parentFolder, 30000, null, false, "d918d6a6-a4c6-4c01-a295-0360a81bad96", "")
+                    base("RiskeerMainWindow", "/form[@classname='MetroWindow']", parentFolder, 30000, null, false, "d918d6a6-a4c6-4c01-a295-0360a81bad96", "")
             {
                 _projectexplorerpanel = new AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder(this);
                 _ribbon = new AutomatedSystemTestsRepositoryFolders.RibbonFolder(this);
                 _containermultipleviews = new AutomatedSystemTestsRepositoryFolders.ContainerMultipleViewsFolder(this);
                 _genericcontainermapviewtitle = new AutomatedSystemTestsRepositoryFolders.GenericContainerMapViewTitleFolder(this);
-                _ribbonbuttons = new AutomatedSystemTestsRepositoryFolders.RibbonButtonsFolder(this);
                 _textlabelpanelonleftInfo = new RepoItemInfo(this, "TextLabelPanelOnLeft", "container/container/tabpagelist/container[@automationid='HeaderPanel']/tabpage/text[@text=$nameOfPanel]", "", 30000, null, "e1c99c99-37e6-45b7-8ef7-3177828972c0");
+                _genericribbonbuttonInfo = new RepoItemInfo(this, "GenericRibbonButton", "button/text[@caption~$stateName]/parent::button", "", 30000, null, "10758b46-d10f-46af-883e-9629a38c517a");
                 _waterstandenbijvastedoelkansInfo = new RepoItemInfo(this, "WaterstandenBijVasteDoelkans", "element[@automationid='AvalonDockViewHost']/tabpagelist[1]/tabpage[1]/?/?/container[@caption='' and @automationid='ProjectExplorer']//tree[@automationid='treeView']//treeitem[@accessiblename>'Waterstanden bij vaste do']", "", 30000, null, "efb94e35-e87d-4f81-b455-e09d44087605");
             }
 
@@ -799,6 +799,30 @@ namespace AutomatedSystemTests
                 get
                 {
                     return _textlabelpanelonleftInfo;
+                }
+            }
+
+            /// <summary>
+            /// The GenericRibbonButton item.
+            /// </summary>
+            [RepositoryItem("10758b46-d10f-46af-883e-9629a38c517a")]
+            public virtual Ranorex.Button GenericRibbonButton
+            {
+                get
+                {
+                    return _genericribbonbuttonInfo.CreateAdapter<Ranorex.Button>(true);
+                }
+            }
+
+            /// <summary>
+            /// The GenericRibbonButton item info.
+            /// </summary>
+            [RepositoryItemInfo("10758b46-d10f-46af-883e-9629a38c517a")]
+            public virtual RepoItemInfo GenericRibbonButtonInfo
+            {
+                get
+                {
+                    return _genericribbonbuttonInfo;
                 }
             }
 
@@ -860,15 +884,6 @@ namespace AutomatedSystemTests
             public virtual AutomatedSystemTestsRepositoryFolders.GenericContainerMapViewTitleFolder GenericContainerMapViewTitle
             {
                 get { return _genericcontainermapviewtitle; }
-            }
-
-            /// <summary>
-            /// The RibbonButtons folder.
-            /// </summary>
-            [RepositoryFolder("f790aa62-d4d1-4192-8400-a58b665ae5a6")]
-            public virtual AutomatedSystemTestsRepositoryFolders.RibbonButtonsFolder RibbonButtons
-            {
-                get { return _ribbonbuttons; }
             }
         }
 
@@ -1113,34 +1128,36 @@ namespace AutomatedSystemTests
         [RepositoryFolder("ebcd2df5-06fe-4f67-b3ff-78d522f58619")]
         public partial class ContainerMultipleViewsFolder : RepoGenBaseFolder
         {
-            AutomatedSystemTestsRepositoryFolders.HeaderOpenViewsFolder _headeropenviews;
             AutomatedSystemTestsRepositoryFolders.MessagesDataGridViewFolder _messagesdatagridview;
             AutomatedSystemTestsRepositoryFolders.PropertiesPanelContainerFolder _propertiespanelcontainer;
             AutomatedSystemTestsRepositoryFolders.DocumentViewContainerFolder _documentviewcontainer;
             AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder _maplegendpanel;
+            RepoItemInfo _viewclosebuttonInfo;
+            RepoItemInfo _textheaderpanelInfo;
 
             /// <summary>
             /// Creates a new ContainerMultipleViews  folder.
             /// </summary>
             public ContainerMultipleViewsFolder(RepoGenBaseFolder parentFolder) :
-                    base("ContainerMultipleViews", "container/container[4]", parentFolder, 30000, null, false, "ebcd2df5-06fe-4f67-b3ff-78d522f58619", "")
+                    base("ContainerMultipleViews", "element[@automationid='AvalonDockViewHost']", parentFolder, 30000, null, false, "ebcd2df5-06fe-4f67-b3ff-78d522f58619", "")
             {
-                _headeropenviews = new AutomatedSystemTestsRepositoryFolders.HeaderOpenViewsFolder(this);
                 _messagesdatagridview = new AutomatedSystemTestsRepositoryFolders.MessagesDataGridViewFolder(this);
                 _propertiespanelcontainer = new AutomatedSystemTestsRepositoryFolders.PropertiesPanelContainerFolder(this);
                 _documentviewcontainer = new AutomatedSystemTestsRepositoryFolders.DocumentViewContainerFolder(this);
                 _maplegendpanel = new AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder(this);
+                _viewclosebuttonInfo = new RepoItemInfo(this, "ViewCloseButton", "tabpagelist[2]/?/button[@automationid='DocumentCloseButton']", "", 30000, null, "79aa5f18-da55-4d5b-9c7c-bc833052d329");
+                _textheaderpanelInfo = new RepoItemInfo(this, "textHeaderPanel", "tabpagelist[2]/?/text[@text>$nameMap]", "", 30000, null, "71969c09-ef02-4547-bddc-6e74e1272049");
             }
 
             /// <summary>
             /// The Self item.
             /// </summary>
             [RepositoryItem("ebcd2df5-06fe-4f67-b3ff-78d522f58619")]
-            public virtual Ranorex.Container Self
+            public virtual Ranorex.Unknown Self
             {
                 get
                 {
-                    return _selfInfo.CreateAdapter<Ranorex.Container>(true);
+                    return _selfInfo.CreateAdapter<Ranorex.Unknown>(true);
                 }
             }
 
@@ -1148,95 +1165,6 @@ namespace AutomatedSystemTests
             /// The Self item info.
             /// </summary>
             [RepositoryItemInfo("ebcd2df5-06fe-4f67-b3ff-78d522f58619")]
-            public virtual RepoItemInfo SelfInfo
-            {
-                get
-                {
-                    return _selfInfo;
-                }
-            }
-
-            /// <summary>
-            /// The HeaderOpenViews folder.
-            /// </summary>
-            [RepositoryFolder("b2c76482-93c5-4171-9eaf-0f674aebb65b")]
-            public virtual AutomatedSystemTestsRepositoryFolders.HeaderOpenViewsFolder HeaderOpenViews
-            {
-                get { return _headeropenviews; }
-            }
-
-            /// <summary>
-            /// The MessagesDataGridView folder.
-            /// </summary>
-            [RepositoryFolder("ebb0b0be-617b-4c07-a1f1-dd02286813f8")]
-            public virtual AutomatedSystemTestsRepositoryFolders.MessagesDataGridViewFolder MessagesDataGridView
-            {
-                get { return _messagesdatagridview; }
-            }
-
-            /// <summary>
-            /// The PropertiesPanelContainer folder.
-            /// </summary>
-            [RepositoryFolder("41bb0ddf-7a93-4518-a257-8322f257edf1")]
-            public virtual AutomatedSystemTestsRepositoryFolders.PropertiesPanelContainerFolder PropertiesPanelContainer
-            {
-                get { return _propertiespanelcontainer; }
-            }
-
-            /// <summary>
-            /// The DocumentViewContainer folder.
-            /// </summary>
-            [RepositoryFolder("0577a18c-71af-4c1c-bb03-b668001706c5")]
-            public virtual AutomatedSystemTestsRepositoryFolders.DocumentViewContainerFolder DocumentViewContainer
-            {
-                get { return _documentviewcontainer; }
-            }
-
-            /// <summary>
-            /// The MapLegendPanel folder.
-            /// </summary>
-            [RepositoryFolder("b84d06d6-645e-4e5d-9705-593afd9b9f18")]
-            public virtual AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder MapLegendPanel
-            {
-                get { return _maplegendpanel; }
-            }
-        }
-
-        /// <summary>
-        /// The HeaderOpenViewsFolder folder.
-        /// </summary>
-        [RepositoryFolder("b2c76482-93c5-4171-9eaf-0f674aebb65b")]
-        public partial class HeaderOpenViewsFolder : RepoGenBaseFolder
-        {
-            RepoItemInfo _viewclosebuttonInfo;
-            RepoItemInfo _textheaderpanelInfo;
-
-            /// <summary>
-            /// Creates a new HeaderOpenViews  folder.
-            /// </summary>
-            public HeaderOpenViewsFolder(RepoGenBaseFolder parentFolder) :
-                    base("HeaderOpenViews", "?/?/?/button[@automationid='MenuDropDownButton']", parentFolder, 30000, null, false, "b2c76482-93c5-4171-9eaf-0f674aebb65b", "")
-            {
-                _viewclosebuttonInfo = new RepoItemInfo(this, "ViewCloseButton", "?/tabpage/button[@automationid='DocumentCloseButton']", "", 30000, null, "79aa5f18-da55-4d5b-9c7c-bc833052d329");
-                _textheaderpanelInfo = new RepoItemInfo(this, "textHeaderPanel", "container[@automationid='HeaderPanel']/tabpage/?/text[@text>$nameMap]", "", 30000, null, "71969c09-ef02-4547-bddc-6e74e1272049");
-            }
-
-            /// <summary>
-            /// The Self item.
-            /// </summary>
-            [RepositoryItem("b2c76482-93c5-4171-9eaf-0f674aebb65b")]
-            public virtual Ranorex.Button Self
-            {
-                get
-                {
-                    return _selfInfo.CreateAdapter<Ranorex.Button>(true);
-                }
-            }
-
-            /// <summary>
-            /// The Self item info.
-            /// </summary>
-            [RepositoryItemInfo("b2c76482-93c5-4171-9eaf-0f674aebb65b")]
             public virtual RepoItemInfo SelfInfo
             {
                 get
@@ -1292,6 +1220,42 @@ namespace AutomatedSystemTests
                     return _textheaderpanelInfo;
                 }
             }
+
+            /// <summary>
+            /// The MessagesDataGridView folder.
+            /// </summary>
+            [RepositoryFolder("ebb0b0be-617b-4c07-a1f1-dd02286813f8")]
+            public virtual AutomatedSystemTestsRepositoryFolders.MessagesDataGridViewFolder MessagesDataGridView
+            {
+                get { return _messagesdatagridview; }
+            }
+
+            /// <summary>
+            /// The PropertiesPanelContainer folder.
+            /// </summary>
+            [RepositoryFolder("41bb0ddf-7a93-4518-a257-8322f257edf1")]
+            public virtual AutomatedSystemTestsRepositoryFolders.PropertiesPanelContainerFolder PropertiesPanelContainer
+            {
+                get { return _propertiespanelcontainer; }
+            }
+
+            /// <summary>
+            /// The DocumentViewContainer folder.
+            /// </summary>
+            [RepositoryFolder("0577a18c-71af-4c1c-bb03-b668001706c5")]
+            public virtual AutomatedSystemTestsRepositoryFolders.DocumentViewContainerFolder DocumentViewContainer
+            {
+                get { return _documentviewcontainer; }
+            }
+
+            /// <summary>
+            /// The MapLegendPanel folder.
+            /// </summary>
+            [RepositoryFolder("b84d06d6-645e-4e5d-9705-593afd9b9f18")]
+            public virtual AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder MapLegendPanel
+            {
+                get { return _maplegendpanel; }
+            }
         }
 
         /// <summary>
@@ -1307,7 +1271,7 @@ namespace AutomatedSystemTests
             /// Creates a new MessagesDataGridView  folder.
             /// </summary>
             public MessagesDataGridViewFolder(RepoGenBaseFolder parentFolder) :
-                    base("MessagesDataGridView", "container/tabpagelist/container/container[@controltypename='WinFormsAdapter']/container[@controlname='MessageWindow']/table[@controlname='messagesDataGridView']", parentFolder, 30000, null, false, "ebb0b0be-617b-4c07-a1f1-dd02286813f8", "")
+                    base("MessagesDataGridView", "tabpagelist[4]//./container[@automationid='MessageWindow']/table[@automationid='messagesDataGridView']", parentFolder, 30000, null, false, "ebb0b0be-617b-4c07-a1f1-dd02286813f8", "")
             {
                 _genericrowmessage = new AutomatedSystemTestsRepositoryFolders.GenericRowMessageFolder(this);
                 _lastrowmessage = new AutomatedSystemTestsRepositoryFolders.LastRowMessageFolder(this);
@@ -3597,72 +3561,6 @@ namespace AutomatedSystemTests
                 get
                 {
                     return _closebuttongenericcontainermapInfo;
-                }
-            }
-        }
-
-        /// <summary>
-        /// The RibbonButtonsFolder folder.
-        /// </summary>
-        [RepositoryFolder("f790aa62-d4d1-4192-8400-a58b665ae5a6")]
-        public partial class RibbonButtonsFolder : RepoGenBaseFolder
-        {
-            RepoItemInfo _genericribbonbuttonInfo;
-
-            /// <summary>
-            /// Creates a new RibbonButtons  folder.
-            /// </summary>
-            public RibbonButtonsFolder(RepoGenBaseFolder parentFolder) :
-                    base("RibbonButtons", "?/?/container[@automationid='MainButtonStackPanel']", parentFolder, 30000, null, false, "f790aa62-d4d1-4192-8400-a58b665ae5a6", "")
-            {
-                _genericribbonbuttonInfo = new RepoItemInfo(this, "GenericRibbonButton", "button/text[@caption~$stateName]/parent::button", "", 30000, null, "10758b46-d10f-46af-883e-9629a38c517a");
-            }
-
-            /// <summary>
-            /// The Self item.
-            /// </summary>
-            [RepositoryItem("f790aa62-d4d1-4192-8400-a58b665ae5a6")]
-            public virtual Ranorex.Container Self
-            {
-                get
-                {
-                    return _selfInfo.CreateAdapter<Ranorex.Container>(true);
-                }
-            }
-
-            /// <summary>
-            /// The Self item info.
-            /// </summary>
-            [RepositoryItemInfo("f790aa62-d4d1-4192-8400-a58b665ae5a6")]
-            public virtual RepoItemInfo SelfInfo
-            {
-                get
-                {
-                    return _selfInfo;
-                }
-            }
-
-            /// <summary>
-            /// The GenericRibbonButton item.
-            /// </summary>
-            [RepositoryItem("10758b46-d10f-46af-883e-9629a38c517a")]
-            public virtual Ranorex.Button GenericRibbonButton
-            {
-                get
-                {
-                    return _genericribbonbuttonInfo.CreateAdapter<Ranorex.Button>(true);
-                }
-            }
-
-            /// <summary>
-            /// The GenericRibbonButton item info.
-            /// </summary>
-            [RepositoryItemInfo("10758b46-d10f-46af-883e-9629a38c517a")]
-            public virtual RepoItemInfo GenericRibbonButtonInfo
-            {
-                get
-                {
-                    return _genericribbonbuttonInfo;
                 }
             }
         }
