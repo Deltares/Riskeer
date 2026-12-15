@@ -65,7 +65,7 @@ namespace AutomatedSystemTests.Modules.Calculation
         {
             string path = pathToNodeInProjectExplorer.ReplacePathAliases();
             AutomatedSystemTestsRepository myRepository = global::AutomatedSystemTests.AutomatedSystemTestsRepository.Instance;
-            RepoItemInfo rootNodeProject = myRepository.RiskeerMainWindow.ProjectExplorerPanel.TrajectNode.SelfInfo;
+            RepoItemInfo rootNodeProject = myRepository.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode.SelfInfo;
             TreeItem nodeTreeItem = TreeItemHelpers.FindNodeInTree(path, rootNodeProject, (ti)=>{});
             structureNode = GetStructureTreeItem(nodeTreeItem);
         }

@@ -92,7 +92,7 @@ namespace AutomatedSystemTests.Modules.Set_Assign
 
             Init();
 
-            SetFMInOutAssembly(repo.RiskeerMainWindow.ProjectExplorerPanel.TrajectNode.CurrentFocusInPEInfo, fmShouldBeInAssembly);
+            SetFMInOutAssembly(repo.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode.CurrentFocusInPEInfo, fmShouldBeInAssembly);
             
         }
 

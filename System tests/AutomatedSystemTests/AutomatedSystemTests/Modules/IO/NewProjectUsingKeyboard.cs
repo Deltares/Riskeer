@@ -155,8 +155,8 @@ namespace AutomatedSystemTests.Modules.IO
             Report.Log(ReportLevel.Info, "Mouse", "Mouse Left Click item 'DialogNewTraject.ButtonOk' at Center.", repo.DialogNewTraject.ButtonOkInfo, new RecordItemIndex(10));
             repo.DialogNewTraject.ButtonOk.Click();
             
-            Report.Log(ReportLevel.Info, "Wait", "Waiting 5s to exist. Associated repository item: 'RiskeerMainWindow.ProjectExplorerPanel.TrajectNode'", repo.RiskeerMainWindow.ProjectExplorerPanel.TrajectNode.SelfInfo, new ActionTimeout(5000), new RecordItemIndex(11));
-            repo.RiskeerMainWindow.ProjectExplorerPanel.TrajectNode.SelfInfo.WaitForExists(5000);
+            Report.Log(ReportLevel.Info, "Wait", "Waiting 5s to exist. Associated repository item: 'RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode'", repo.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode.SelfInfo, new ActionTimeout(5000), new RecordItemIndex(11));
+            repo.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode.SelfInfo.WaitForExists(5000);
             
             Report.Log(ReportLevel.Info, "Delay", "Waiting for 150ms.", new RecordItemIndex(12));
             Delay.Duration(150, false);

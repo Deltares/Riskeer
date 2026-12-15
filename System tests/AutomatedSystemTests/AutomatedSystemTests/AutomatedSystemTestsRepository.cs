@@ -731,7 +731,6 @@ namespace AutomatedSystemTests
         [RepositoryFolder("d918d6a6-a4c6-4c01-a295-0360a81bad96")]
         public partial class RiskeerMainWindowAppFolder : RepoGenBaseFolder
         {
-            AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder _projectexplorerpanel;
             AutomatedSystemTestsRepositoryFolders.RibbonFolder _ribbon;
             AutomatedSystemTestsRepositoryFolders.ContainerMultipleViewsFolder _containermultipleviews;
             AutomatedSystemTestsRepositoryFolders.GenericContainerMapViewTitleFolder _genericcontainermapviewtitle;
@@ -745,7 +744,6 @@ namespace AutomatedSystemTests
             public RiskeerMainWindowAppFolder(RepoGenBaseFolder parentFolder) :
                     base("RiskeerMainWindow", "/form[@classname='MetroWindow']", parentFolder, 30000, null, false, "d918d6a6-a4c6-4c01-a295-0360a81bad96", "")
             {
-                _projectexplorerpanel = new AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder(this);
                 _ribbon = new AutomatedSystemTestsRepositoryFolders.RibbonFolder(this);
                 _containermultipleviews = new AutomatedSystemTestsRepositoryFolders.ContainerMultipleViewsFolder(this);
                 _genericcontainermapviewtitle = new AutomatedSystemTestsRepositoryFolders.GenericContainerMapViewTitleFolder(this);
@@ -851,15 +849,6 @@ namespace AutomatedSystemTests
             }
 
             /// <summary>
-            /// The ProjectExplorerPanel folder.
-            /// </summary>
-            [RepositoryFolder("f5ed0b8b-7145-426f-982e-b89248da6d53")]
-            public virtual AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder ProjectExplorerPanel
-            {
-                get { return _projectexplorerpanel; }
-            }
-
-            /// <summary>
             /// The Ribbon folder.
             /// </summary>
             [RepositoryFolder("c92795a7-9101-49d1-a0da-9036c4491cb2")]
@@ -884,149 +873,6 @@ namespace AutomatedSystemTests
             public virtual AutomatedSystemTestsRepositoryFolders.GenericContainerMapViewTitleFolder GenericContainerMapViewTitle
             {
                 get { return _genericcontainermapviewtitle; }
-            }
-        }
-
-        /// <summary>
-        /// The ProjectExplorerPanelFolder folder.
-        /// </summary>
-        [RepositoryFolder("f5ed0b8b-7145-426f-982e-b89248da6d53")]
-        public partial class ProjectExplorerPanelFolder : RepoGenBaseFolder
-        {
-            AutomatedSystemTestsRepositoryFolders.TrajectNodeFolder _trajectnode;
-
-            /// <summary>
-            /// Creates a new ProjectExplorerPanel  folder.
-            /// </summary>
-            public ProjectExplorerPanelFolder(RepoGenBaseFolder parentFolder) :
-                    base("ProjectExplorerPanel", ".//container[@controlname='ProjectExplorer']//tree[@controlname='treeView']/tree[@accessiblerole='Outline']", parentFolder, 30000, null, false, "f5ed0b8b-7145-426f-982e-b89248da6d53", "")
-            {
-                _trajectnode = new AutomatedSystemTestsRepositoryFolders.TrajectNodeFolder(this);
-            }
-
-            /// <summary>
-            /// The Self item.
-            /// </summary>
-            [RepositoryItem("f5ed0b8b-7145-426f-982e-b89248da6d53")]
-            public virtual Ranorex.Tree Self
-            {
-                get
-                {
-                    return _selfInfo.CreateAdapter<Ranorex.Tree>(true);
-                }
-            }
-
-            /// <summary>
-            /// The Self item info.
-            /// </summary>
-            [RepositoryItemInfo("f5ed0b8b-7145-426f-982e-b89248da6d53")]
-            public virtual RepoItemInfo SelfInfo
-            {
-                get
-                {
-                    return _selfInfo;
-                }
-            }
-
-            /// <summary>
-            /// The TrajectNode folder.
-            /// </summary>
-            [RepositoryFolder("b466899e-e209-4d83-a46c-0533f333cea5")]
-            public virtual AutomatedSystemTestsRepositoryFolders.TrajectNodeFolder TrajectNode
-            {
-                get { return _trajectnode; }
-            }
-        }
-
-        /// <summary>
-        /// The TrajectNodeFolder folder.
-        /// </summary>
-        [RepositoryFolder("b466899e-e209-4d83-a46c-0533f333cea5")]
-        public partial class TrajectNodeFolder : RepoGenBaseFolder
-        {
-            RepoItemInfo _genericitemintrajectInfo;
-            RepoItemInfo _currentfocusinpeInfo;
-
-            /// <summary>
-            /// Creates a new TrajectNode  folder.
-            /// </summary>
-            public TrajectNodeFolder(RepoGenBaseFolder parentFolder) :
-                    base("TrajectNode", "treeitem[1]", parentFolder, 30000, null, false, "b466899e-e209-4d83-a46c-0533f333cea5", "")
-            {
-                _genericitemintrajectInfo = new RepoItemInfo(this, "GenericItemInTraject", "treeitem[@accessiblename=$substringNameItemInTraject]", "", 30000, null, "c6e3307d-ef2f-4a61-bf7b-443c02d22136");
-                _currentfocusinpeInfo = new RepoItemInfo(this, "CurrentFocusInPE", ".//treeitem[@hasfocus='true']", "", 30000, null, "fb1c8db8-131a-43d1-b4f3-bc523782f12f");
-            }
-
-            /// <summary>
-            /// The Self item.
-            /// </summary>
-            [RepositoryItem("b466899e-e209-4d83-a46c-0533f333cea5")]
-            public virtual Ranorex.TreeItem Self
-            {
-                get
-                {
-                    return _selfInfo.CreateAdapter<Ranorex.TreeItem>(true);
-                }
-            }
-
-            /// <summary>
-            /// The Self item info.
-            /// </summary>
-            [RepositoryItemInfo("b466899e-e209-4d83-a46c-0533f333cea5")]
-            public virtual RepoItemInfo SelfInfo
-            {
-                get
-                {
-                    return _selfInfo;
-                }
-            }
-
-            /// <summary>
-            /// The GenericItemInTraject item.
-            /// </summary>
-            [RepositoryItem("c6e3307d-ef2f-4a61-bf7b-443c02d22136")]
-            public virtual Ranorex.TreeItem GenericItemInTraject
-            {
-                get
-                {
-                    return _genericitemintrajectInfo.CreateAdapter<Ranorex.TreeItem>(true);
-                }
-            }
-
-            /// <summary>
-            /// The GenericItemInTraject item info.
-            /// </summary>
-            [RepositoryItemInfo("c6e3307d-ef2f-4a61-bf7b-443c02d22136")]
-            public virtual RepoItemInfo GenericItemInTrajectInfo
-            {
-                get
-                {
-                    return _genericitemintrajectInfo;
-                }
-            }
-
-            /// <summary>
-            /// The CurrentFocusInPE item.
-            /// </summary>
-            [RepositoryItem("fb1c8db8-131a-43d1-b4f3-bc523782f12f")]
-            public virtual Ranorex.TreeItem CurrentFocusInPE
-            {
-                get
-                {
-                    return _currentfocusinpeInfo.CreateAdapter<Ranorex.TreeItem>(true);
-                }
-            }
-
-            /// <summary>
-            /// The CurrentFocusInPE item info.
-            /// </summary>
-            [RepositoryItemInfo("fb1c8db8-131a-43d1-b4f3-bc523782f12f")]
-            public virtual RepoItemInfo CurrentFocusInPEInfo
-            {
-                get
-                {
-                    return _currentfocusinpeInfo;
-                }
             }
         }
 
@@ -1132,6 +978,7 @@ namespace AutomatedSystemTests
             AutomatedSystemTestsRepositoryFolders.PropertiesPanelContainerFolder _propertiespanelcontainer;
             AutomatedSystemTestsRepositoryFolders.DocumentViewContainerFolder _documentviewcontainer;
             AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder _maplegendpanel;
+            AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder _projectexplorerpanel;
             RepoItemInfo _viewclosebuttonInfo;
             RepoItemInfo _textheaderpanelInfo;
 
@@ -1145,6 +992,7 @@ namespace AutomatedSystemTests
                 _propertiespanelcontainer = new AutomatedSystemTestsRepositoryFolders.PropertiesPanelContainerFolder(this);
                 _documentviewcontainer = new AutomatedSystemTestsRepositoryFolders.DocumentViewContainerFolder(this);
                 _maplegendpanel = new AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder(this);
+                _projectexplorerpanel = new AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder(this);
                 _viewclosebuttonInfo = new RepoItemInfo(this, "ViewCloseButton", "tabpagelist[2]/?/button[@automationid='DocumentCloseButton']", "", 30000, null, "79aa5f18-da55-4d5b-9c7c-bc833052d329");
                 _textheaderpanelInfo = new RepoItemInfo(this, "textHeaderPanel", "tabpagelist[2]/?/text[@text>$nameMap]", "", 30000, null, "71969c09-ef02-4547-bddc-6e74e1272049");
             }
@@ -1255,6 +1103,15 @@ namespace AutomatedSystemTests
             public virtual AutomatedSystemTestsRepositoryFolders.MapLegendPanelFolder MapLegendPanel
             {
                 get { return _maplegendpanel; }
+            }
+
+            /// <summary>
+            /// The ProjectExplorerPanel folder.
+            /// </summary>
+            [RepositoryFolder("f5ed0b8b-7145-426f-982e-b89248da6d53")]
+            public virtual AutomatedSystemTestsRepositoryFolders.ProjectExplorerPanelFolder ProjectExplorerPanel
+            {
+                get { return _projectexplorerpanel; }
             }
         }
 
@@ -3495,6 +3352,149 @@ namespace AutomatedSystemTests
                 get
                 {
                     return _selfInfo;
+                }
+            }
+        }
+
+        /// <summary>
+        /// The ProjectExplorerPanelFolder folder.
+        /// </summary>
+        [RepositoryFolder("f5ed0b8b-7145-426f-982e-b89248da6d53")]
+        public partial class ProjectExplorerPanelFolder : RepoGenBaseFolder
+        {
+            AutomatedSystemTestsRepositoryFolders.TrajectNodeFolder _trajectnode;
+
+            /// <summary>
+            /// Creates a new ProjectExplorerPanel  folder.
+            /// </summary>
+            public ProjectExplorerPanelFolder(RepoGenBaseFolder parentFolder) :
+                    base("ProjectExplorerPanel", "tabpagelist[1]//tree[@controlname='treeView']", parentFolder, 30000, null, false, "f5ed0b8b-7145-426f-982e-b89248da6d53", "")
+            {
+                _trajectnode = new AutomatedSystemTestsRepositoryFolders.TrajectNodeFolder(this);
+            }
+
+            /// <summary>
+            /// The Self item.
+            /// </summary>
+            [RepositoryItem("f5ed0b8b-7145-426f-982e-b89248da6d53")]
+            public virtual Ranorex.Tree Self
+            {
+                get
+                {
+                    return _selfInfo.CreateAdapter<Ranorex.Tree>(true);
+                }
+            }
+
+            /// <summary>
+            /// The Self item info.
+            /// </summary>
+            [RepositoryItemInfo("f5ed0b8b-7145-426f-982e-b89248da6d53")]
+            public virtual RepoItemInfo SelfInfo
+            {
+                get
+                {
+                    return _selfInfo;
+                }
+            }
+
+            /// <summary>
+            /// The TrajectNode folder.
+            /// </summary>
+            [RepositoryFolder("b466899e-e209-4d83-a46c-0533f333cea5")]
+            public virtual AutomatedSystemTestsRepositoryFolders.TrajectNodeFolder TrajectNode
+            {
+                get { return _trajectnode; }
+            }
+        }
+
+        /// <summary>
+        /// The TrajectNodeFolder folder.
+        /// </summary>
+        [RepositoryFolder("b466899e-e209-4d83-a46c-0533f333cea5")]
+        public partial class TrajectNodeFolder : RepoGenBaseFolder
+        {
+            RepoItemInfo _genericitemintrajectInfo;
+            RepoItemInfo _currentfocusinpeInfo;
+
+            /// <summary>
+            /// Creates a new TrajectNode  folder.
+            /// </summary>
+            public TrajectNodeFolder(RepoGenBaseFolder parentFolder) :
+                    base("TrajectNode", "treeitem[1]", parentFolder, 30000, null, false, "b466899e-e209-4d83-a46c-0533f333cea5", "")
+            {
+                _genericitemintrajectInfo = new RepoItemInfo(this, "GenericItemInTraject", "treeitem[@accessiblename=$substringNameItemInTraject]", "", 30000, null, "c6e3307d-ef2f-4a61-bf7b-443c02d22136");
+                _currentfocusinpeInfo = new RepoItemInfo(this, "CurrentFocusInPE", ".//treeitem[@hasfocus='true']", "", 30000, null, "fb1c8db8-131a-43d1-b4f3-bc523782f12f");
+            }
+
+            /// <summary>
+            /// The Self item.
+            /// </summary>
+            [RepositoryItem("b466899e-e209-4d83-a46c-0533f333cea5")]
+            public virtual Ranorex.TreeItem Self
+            {
+                get
+                {
+                    return _selfInfo.CreateAdapter<Ranorex.TreeItem>(true);
+                }
+            }
+
+            /// <summary>
+            /// The Self item info.
+            /// </summary>
+            [RepositoryItemInfo("b466899e-e209-4d83-a46c-0533f333cea5")]
+            public virtual RepoItemInfo SelfInfo
+            {
+                get
+                {
+                    return _selfInfo;
+                }
+            }
+
+            /// <summary>
+            /// The GenericItemInTraject item.
+            /// </summary>
+            [RepositoryItem("c6e3307d-ef2f-4a61-bf7b-443c02d22136")]
+            public virtual Ranorex.TreeItem GenericItemInTraject
+            {
+                get
+                {
+                    return _genericitemintrajectInfo.CreateAdapter<Ranorex.TreeItem>(true);
+                }
+            }
+
+            /// <summary>
+            /// The GenericItemInTraject item info.
+            /// </summary>
+            [RepositoryItemInfo("c6e3307d-ef2f-4a61-bf7b-443c02d22136")]
+            public virtual RepoItemInfo GenericItemInTrajectInfo
+            {
+                get
+                {
+                    return _genericitemintrajectInfo;
+                }
+            }
+
+            /// <summary>
+            /// The CurrentFocusInPE item.
+            /// </summary>
+            [RepositoryItem("fb1c8db8-131a-43d1-b4f3-bc523782f12f")]
+            public virtual Ranorex.TreeItem CurrentFocusInPE
+            {
+                get
+                {
+                    return _currentfocusinpeInfo.CreateAdapter<Ranorex.TreeItem>(true);
+                }
+            }
+
+            /// <summary>
+            /// The CurrentFocusInPE item info.
+            /// </summary>
+            [RepositoryItemInfo("fb1c8db8-131a-43d1-b4f3-bc523782f12f")]
+            public virtual RepoItemInfo CurrentFocusInPEInfo
+            {
+                get
+                {
+                    return _currentfocusinpeInfo;
                 }
             }
         }

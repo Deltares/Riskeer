@@ -71,7 +71,7 @@ namespace AutomatedSystemTests.Modules.Validation.ProjectExplorer
         {
             string path = pathToFolder.ReplacePathAliases();
             AutomatedSystemTestsRepository myRepository = global::AutomatedSystemTests.AutomatedSystemTestsRepository.Instance;
-            var rootNodeInfo = myRepository.RiskeerMainWindow.ProjectExplorerPanel.TrajectNode.SelfInfo;
+            var rootNodeInfo = myRepository.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode.SelfInfo;
             Action<TreeItem> actions = (it=> (it as Adapter).Focus());
             actions += (it=>ValidateNodeContainsChildWithName(it, nameOfNode, nodeIsExpectedToBeContained=="true"));
             TreeItemHelpers.FindNodeInTree(path, rootNodeInfo, actions);

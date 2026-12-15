@@ -54,8 +54,8 @@ namespace AutomatedSystemTests.Modules.Validation.ProjectExplorer
         void ITestModule.Run()
         {
             var repo = AutomatedSystemTests.AutomatedSystemTestsRepository.Instance;
-            Report.Screenshot(ReportLevel.Info, "User", "", repo.RiskeerMainWindow.ProjectExplorerPanel.Self, false, new RecordItemIndex(0));
-            var currentFMNode = repo.RiskeerMainWindow.ProjectExplorerPanel.TrajectNode.CurrentFocusInPE;
+            Report.Screenshot(ReportLevel.Info, "User", "", repo.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.Self, false, new RecordItemIndex(0));
+            var currentFMNode = repo.RiskeerMainWindow.ContainerMultipleViews.ProjectExplorerPanel.TrajectNode.CurrentFocusInPE;
             var nodeChildren = currentFMNode.Children; 
             int numberOfChildren = nodeChildren.Count;
             Report.Info("Failure mechanism (FM) node contains " + numberOfChildren + " items.");

@@ -21,48 +21,6 @@ name="AutomatedSystemTestsRepository">
 		searchtimeout="30000ms"
 		usecache="False">
 			<folder
-			capname="tree"
-			id="f5ed0b8b-7145-426f-982e-b89248da6d53"
-			isrooted="True"
-			name="ProjectExplorerPanel"
-			refimgid="0367a7c9-5817-4439-aa80-d9a552964982"
-			searchtimeout="30000ms"
-			usecache="False">
-				<folder
-				capname="treeitem"
-				id="b466899e-e209-4d83-a46c-0533f333cea5"
-				isrooted="True"
-				name="TrajectNode"
-				refimgid="528cbb40-06fa-4d63-ae77-038c62923c86"
-				searchtimeout="30000ms"
-				usecache="False">
-					<item
-					addcaps="treeitem,accessible,accessibletreeitem"
-					capname="treeitem"
-					id="c6e3307d-ef2f-4a61-bf7b-443c02d22136"
-					name="GenericItemInTraject"
-					refimgid="c33e2959-1eb3-434f-9ba5-7449b06b1808"
-					robustPath=""
-					searchtimeout="30000ms">
-						/form[@classname='MetroWindow']//container[@controlname='ProjectExplorer']//tree[@controlname='treeView']/tree[@accessiblerole='Outline']/treeitem[1]/treeitem[@accessiblename=$substringNameItemInTraject]
-					</item>
-					<item
-					capname="treeitem"
-					id="fb1c8db8-131a-43d1-b4f3-bc523782f12f"
-					name="CurrentFocusInPE"
-					robustPath=""
-					searchtimeout="30000ms">
-						/form[@classname='MetroWindow']//container[@controlname='ProjectExplorer']//tree[@controlname='treeView']/tree[@accessiblerole='Outline']/treeitem[1]//treeitem[@hasfocus='true']
-					</item>
-					<basepath>
-						/form[@classname='MetroWindow']//container[@controlname='ProjectExplorer']//tree[@controlname='treeView']/tree[@accessiblerole='Outline']/treeitem[1]
-					</basepath>
-				</folder>
-				<basepath>
-					/form[@classname='MetroWindow']//container[@controlname='ProjectExplorer']//tree[@controlname='treeView']/tree[@accessiblerole='Outline']
-				</basepath>
-			</folder>
-			<folder
 			capname="menubar"
 			id="c92795a7-9101-49d1-a0da-9036c4491cb2"
 			isrooted="True"
@@ -707,6 +665,48 @@ TkSuQmCC
 					</folder>
 					<basepath>
 						/form[@classname='MetroWindow']/element[@automationid='AvalonDockViewHost']/tabpagelist//container[@controlname='MapLegendView']/container
+					</basepath>
+				</folder>
+				<folder
+				capname="tree"
+				id="f5ed0b8b-7145-426f-982e-b89248da6d53"
+				isrooted="True"
+				name="ProjectExplorerPanel"
+				refimgid="0367a7c9-5817-4439-aa80-d9a552964982"
+				searchtimeout="30000ms"
+				usecache="False">
+					<folder
+					capname="treeitem"
+					id="b466899e-e209-4d83-a46c-0533f333cea5"
+					isrooted="True"
+					name="TrajectNode"
+					refimgid="528cbb40-06fa-4d63-ae77-038c62923c86"
+					searchtimeout="30000ms"
+					usecache="False">
+						<item
+						addcaps="treeitem,accessible,accessibletreeitem"
+						capname="treeitem"
+						id="c6e3307d-ef2f-4a61-bf7b-443c02d22136"
+						name="GenericItemInTraject"
+						refimgid="c33e2959-1eb3-434f-9ba5-7449b06b1808"
+						robustPath=""
+						searchtimeout="30000ms">
+							/form[@classname='MetroWindow']/element[@automationid='AvalonDockViewHost']/tabpagelist[1]//tree[@controlname='treeView']/treeitem[1]/treeitem[@accessiblename=$substringNameItemInTraject]
+						</item>
+						<item
+						capname="treeitem"
+						id="fb1c8db8-131a-43d1-b4f3-bc523782f12f"
+						name="CurrentFocusInPE"
+						robustPath=""
+						searchtimeout="30000ms">
+							/form[@classname='MetroWindow']/element[@automationid='AvalonDockViewHost']/tabpagelist[1]//tree[@controlname='treeView']/treeitem[1]//treeitem[@hasfocus='true']
+						</item>
+						<basepath>
+							/form[@classname='MetroWindow']/element[@automationid='AvalonDockViewHost']/tabpagelist[1]//tree[@controlname='treeView']/treeitem[1]
+						</basepath>
+					</folder>
+					<basepath>
+						/form[@classname='MetroWindow']/element[@automationid='AvalonDockViewHost']/tabpagelist[1]//tree[@controlname='treeView']
 					</basepath>
 				</folder>
 				<basepath>
