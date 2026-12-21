@@ -34,7 +34,7 @@
     <PackageVersion Include="FontAwesome.Sharp" Version="5.15.3" ThirdPartySource="$(PkgFontAwesome_Sharp)\lib\net45"/>
     <PackageVersion Include="GraphShape" Version="1.2.1" ThirdPartySource="$(PkgGraphShape)\lib\net5.0"/>
     <PackageVersion Include="GraphShape.Controls" Version="1.2.2" ThirdPartySource="$(PkgGraphShape_Controls)\lib\net5.0-windows7.0"/>
-    <PackageVersion Include="log4net" Version="3.3.2" ThirdPartySource="$(Pkglog4net)\lib\netstandard2.0"/>
+    <PackageVersion Include="log4net" Version="3.6.0" ThirdPartySource="$(Pkglog4net)\lib\netstandard2.0"/>
     <PackageVersion Include="MahApps.Metro" Version="2.4.11" ThirdPartySource="$(PkgMahApps_Metro)\lib\net47"/>
     <PackageVersion Include="MathNet.Numerics" Version="5.0.0" ThirdPartySource="$(PkgMathNet_Numerics)\lib\net6.0"/>
     <PackageVersion Include="MathNet.Spatial" Version="0.6.0" ThirdPartySource="$(PkgMathNet_Spatial)\lib\netstandard2.0"/>
